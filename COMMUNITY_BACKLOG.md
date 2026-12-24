@@ -1,6 +1,32 @@
 # Reviewed community backlog
 
-These are local issue drafts, not filed GitHub issues. Internal agent work is one development effort. Recheck against the final tree before publication. Start with 6–8 reviewed tasks according to maintainer capacity. No contributor or adoption claims.
+Published tasks are linked below; other entries remain planning drafts. Internal agent work is one development effort. Recheck against the final tree before publication. Start with 6–8 reviewed tasks according to maintainer capacity. No contributor or adoption claims.
+
+## Published issue index
+
+The original starter issues are #1–3. The following 21 intermediate/advanced issues are now live; dependent work is marked blocked. Comment before starting to coordinate with maintainers.
+
+- [#4: AG-11 — Suite JSON Schema export](https://github.com/kanishkksinghh/AgentGuard-/issues/4)
+- [#5: AG-12 — JUnit XML exporter](https://github.com/kanishkksinghh/AgentGuard-/issues/5)
+- [#6: AG-13 — Markdown report exporter](https://github.com/kanishkksinghh/AgentGuard-/issues/6)
+- [#7: AG-14 — Exact response evaluator](https://github.com/kanishkksinghh/AgentGuard-/issues/7)
+- [#8: AG-15 — Tool sequence evaluator](https://github.com/kanishkksinghh/AgentGuard-/issues/8)
+- [#9: AG-16 — Tool argument schema evaluator](https://github.com/kanishkksinghh/AgentGuard-/issues/9)
+- [#10: AG-17 — Configurable evidence budget](https://github.com/kanishkksinghh/AgentGuard-/issues/10)
+- [#11: AG-18 — Normalized trace fixture import](https://github.com/kanishkksinghh/AgentGuard-/issues/11)
+- [#12: AG-19 — Case filtering](https://github.com/kanishkksinghh/AgentGuard-/issues/12)
+- [#13: AG-20 — Report comparison SDK](https://github.com/kanishkksinghh/AgentGuard-/issues/13)
+- [#14: AG-21 — Dependency lock policy](https://github.com/kanishkksinghh/AgentGuard-/issues/14)
+- [#15: AG-23 — Property-based parser tests](https://github.com/kanishkksinghh/AgentGuard-/issues/15)
+- [#16: AG-27 — Plugin API versioning](https://github.com/kanishkksinghh/AgentGuard-/issues/16)
+- [#17: AG-28 — Adapter timeout isolation](https://github.com/kanishkksinghh/AgentGuard-/issues/17)
+- [#18: AG-29 — MCP trace importer](https://github.com/kanishkksinghh/AgentGuard-/issues/18)
+- [#19: AG-30 — Framework trace importer](https://github.com/kanishkksinghh/AgentGuard-/issues/19)
+- [#20: AG-31 — Regression snapshot format](https://github.com/kanishkksinghh/AgentGuard-/issues/20)
+- [#21: AG-32 — Opt-in redacted trace storage](https://github.com/kanishkksinghh/AgentGuard-/issues/21)
+- [#22: AG-33 — Controlled provider adapter](https://github.com/kanishkksinghh/AgentGuard-/issues/22)
+- [#23: AG-34 — Multi-report comparison dashboard](https://github.com/kanishkksinghh/AgentGuard-/issues/23)
+- [#24: AG-35 — Robustness fixture pack](https://github.com/kanishkksinghh/AgentGuard-/issues/24)
 
 ## Review of all 36 original proposals
 
@@ -25,7 +51,7 @@ These are local issue drafts, not filed GitHub issues. Internal agent work is on
 - AG-19: retained — Case filtering.
 - AG-20: retained — Report comparison SDK.
 - AG-21: retained — Dependency lock policy.
-- AG-22: partially completed — cross-platform CI is implemented; real remote matrix evidence remains pending. Retain verification task below, without recreating the workflow.
+- AG-22: completed — all six platform jobs passed on the initial implementation; no redundant issue was opened.
 - AG-23: retained — Property-based parser tests.
 - AG-24: retired from open backlog — covered by adapter/evaluator failure tests. See release evidence for execution status.
 - AG-25: retained — Synthetic benchmark fixture pack.
