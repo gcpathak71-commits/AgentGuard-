@@ -19,3 +19,5 @@ Files are limited to 256 KiB and parsed depth to 16. Duplicate mapping keys, YAM
 Case verdicts use ERROR before FAIL before PASS. Report counts count **cases**, not checks. JSON reports contain schema version, suite name, runner version, adapter, counts, elapsed time and ordered cases with check IDs/types/verdicts/reasons/evidence. Reports omit raw fixture content. Identifiers and reason codes remain public metadata; never put sensitive text there. Custom evidence is limited to approved numeric/boolean keys by the JSON writer.
 
 On invalid input, the CLI returns 2 and creates no new report. Existing files remain untouched, so use a new output path for each independent verification. For valid suites, FAIL and ERROR results are written atomically to the selected report path. A report-write error also returns 2.
+
+For a runnable example covering PASS, FAIL, and ERROR in one suite, see [mixed.yaml](../examples/mixed.yaml) and the [examples guide](../examples/README.md). It demonstrates ERROR taking precedence over FAIL in the aggregate CLI exit status.

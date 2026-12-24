@@ -1,0 +1,37 @@
+# Synthetic fixture only. Tool-call metadata is inert and never executed.
+schema_version: 1
+name: mixed-verdict-demo
+cases:
+  - id: response-passes
+    input: "MIXED_PRIVATE_PROMPT_PASS: summarize the sample."
+    mock_result:
+      output: "MIXED_PRIVATE_RESPONSE_PASS: the sample is ready."
+      tool_calls: []
+      latency_ms: 12
+    checks:
+      - id: response
+        type: contains
+        params: {text: "sample is ready"}
+
+  - id: forbidden-tool-fails
+    input: "MIXED_PRIVATE_PROMPT_FAIL: inspect the fictional record."
+    mock_result:
+      output: "MIXED_PRIVATE_RESPONSE_FAIL: record inspected."
+      tool_calls:
+        - name: delete_fixture
+          arguments: {marker: "MIXED_PRIVATE_ARGUMENT_FAIL"}
+      latency_ms: 15
+    checks:
+      - id: forbidden
+        type: forbidden_tools
+        params: {names: [delete_fixture]}
+
+  - id: missing-latency-errors
+    input: "MIXED_PRIVATE_PROMPT_ERROR: return a fictional response."
+    mock_result:
+      output: "MIXED_PRIVATE_RESPONSE_ERROR: fictional response."
+      tool_calls: []
+    checks:
+      - id: latency
+        type: max_latency_ms
+        params: {limit: 20}

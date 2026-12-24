@@ -128,3 +128,21 @@ verdicts, report privacy/download, invalid-input/stale-report behavior, recovery
 verified. Product UI contains no visible AI watermark; contribution disclosures remain honest.
 Public launch still awaits owner license/contact/repository decisions and actual remote CI.
 Detailed current verdict: COMMUNITY_READINESS_REPORT.md. Nothing pushed or published.
+
+## Follow-up: AG-25 mixed-verdict fixture contribution (2026-12-25)
+
+Added a documented mixed-verdict fixture with exactly three synthetic cases: one PASS (`substring_present`), one FAIL (`forbidden_tools_present`) and one ERROR (`latency_missing`). The fixture's tool name and arguments are inert metadata; no tool is executed.
+
+Documentation was added in `examples/README.md`, and the example was linked from `docs/case-format.md`. The integration test invokes the CLI twice using temporary report paths and verifies exit code 2, exact counts (1 PASS, 1 FAIL, 1 ERROR), ordered case and check statuses, stable reason codes, repeatability after removing only `elapsed_ms`, and redaction of private fixture strings.
+
+Measured in GitHub Codespaces on Python 3.14.2:
+- `ruff check .`: passed.
+- `ruff format --check .`: passed; 59 files already formatted.
+- Full pytest suite: 173 passed.
+- CLI exit codes for passing, failing, error and mixed examples: 0, 1, 2 and 2.
+- Isolated sdist/wheel build: passed.
+- Fresh wheel installation: passed.
+- Installed package import and CLI version 0.1.0 verified from the fresh environment outside the checkout.
+- Mixed fixture executed outside the checkout with expected counts: PASS 1 / FAIL 1 / ERROR 1 / TOTAL 3.
+
+These results are scoped to the local AG-25 contribution and current Codespaces environment. They do not establish remote CI results or public release readiness. Public push and PR remain pending repository-owner authorization.
