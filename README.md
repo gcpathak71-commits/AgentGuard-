@@ -6,6 +6,35 @@
 
 Test agent behaviour before you trust it. AgentGuard is a Python SDK and CLI for repeatable checks of synthetic local agent results. It checks response substrings, required/allowed/forbidden tool names, synthetic canary disclosure, tool-call counts and declared latency. Tool calls in fixtures are inert metadata.
 
+## How to contribute
+
+Contributions are welcome: fix a bug, improve documentation, add regression tests, or propose an evaluator or integration.
+
+1. Read [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md), and the [code of conduct](CODE_OF_CONDUCT.md). Choose a task from the [community backlog](COMMUNITY_BACKLOG.md) or [open an issue](https://github.com/kanishkksinghh/AgentGuard-/issues) to discuss your idea.
+2. Fork this repository on GitHub, clone **your fork**, and create a focused branch:
+
+   ```sh
+   git clone https://github.com/YOUR-USERNAME/AgentGuard-.git
+   cd AgentGuard-
+   git switch -c feat/describe-your-change
+   ```
+
+3. Follow **Install and try** below to create a Python 3.11+ environment and install `.[dev]`.
+4. Make a focused change, add relevant tests, and update documentation. Use synthetic fixtures; never include credentials or private traces. If you edit public Markdown docs, run `python tools/build_web_docs.py` to refresh the themed app pages.
+5. Run the checks from your activated environment:
+
+   ```sh
+   python -m ruff check .
+   python -m ruff format --check .
+   python -m pytest -q
+   python -m pip check
+   python -m build
+   ```
+
+6. Commit your changes, push the branch to your fork, and open a pull request against this repository's `main` branch. Link the issue, explain the resulting behavior, list actual test results, and disclose material AI assistance. A maintainer will review your PR; respond to feedback before it is merged.
+
+Report sensitive vulnerabilities through [private vulnerability reporting](https://github.com/kanishkksinghh/AgentGuard-/security/advisories/new), not public issues.
+
 ## Install and try
 
 Python 3.11+ is required. Clone this repository first:

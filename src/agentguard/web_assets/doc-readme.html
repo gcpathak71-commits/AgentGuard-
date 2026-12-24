@@ -2,6 +2,27 @@
 <p>![AgentGuard console](docs/assets/console-preview.jpg)</p>
 <p>[Contribute](CONTRIBUTING.md) · [Community tasks](COMMUNITY_BACKLOG.md) · [MIT license](LICENSE)</p>
 <p>Test agent behaviour before you trust it. AgentGuard is a Python SDK and CLI for repeatable checks of synthetic local agent results. It checks response substrings, required/allowed/forbidden tool names, synthetic canary disclosure, tool-call counts and declared latency. Tool calls in fixtures are inert metadata.</p>
+<h3>How to contribute</h3>
+<p>Contributions are welcome: fix a bug, improve documentation, add regression tests, or propose an evaluator or integration.</p>
+<p>1. Read [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md), and the [code of conduct](CODE_OF_CONDUCT.md). Choose a task from the [community backlog](COMMUNITY_BACKLOG.md) or [open an issue](https://github.com/kanishkksinghh/AgentGuard-/issues) to discuss your idea.</p>
+<p>2. Fork this repository on GitHub, clone **your fork**, and create a focused branch:</p>
+<p>   ```sh</p>
+<p>   git clone https://github.com/YOUR-USERNAME/AgentGuard-.git</p>
+<p>   cd AgentGuard-</p>
+<p>   git switch -c feat/describe-your-change</p>
+<p>   ```</p>
+<p>3. Follow **Install and try** below to create a Python 3.11+ environment and install `.[dev]`.</p>
+<p>4. Make a focused change, add relevant tests, and update documentation. Use synthetic fixtures; never include credentials or private traces. If you edit public Markdown docs, run `python tools/build_web_docs.py` to refresh the themed app pages.</p>
+<p>5. Run the checks from your activated environment:</p>
+<p>   ```sh</p>
+<p>   python -m ruff check .</p>
+<p>   python -m ruff format --check .</p>
+<p>   python -m pytest -q</p>
+<p>   python -m pip check</p>
+<p>   python -m build</p>
+<p>   ```</p>
+<p>6. Commit your changes, push the branch to your fork, and open a pull request against this repository&#x27;s `main` branch. Link the issue, explain the resulting behavior, list actual test results, and disclose material AI assistance. A maintainer will review your PR; respond to feedback before it is merged.</p>
+<p>Report sensitive vulnerabilities through [private vulnerability reporting](https://github.com/kanishkksinghh/AgentGuard-/security/advisories/new), not public issues.</p>
 <h3>Install and try</h3>
 <p>Python 3.11+ is required. Clone this repository first:</p>
 <pre><code>
