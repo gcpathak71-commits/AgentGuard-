@@ -17,3 +17,5 @@ write_json_report(report, "reports/sdk.json")
 A trusted adapter implements `name: str` and `run(case: Case) -> AgentResult`. The v0.1 report adapter label remains `mock` as specified; third-party/live provenance is outside this report version. Custom adapters execute with the process's permissions and require independent review. Fixtures contain only inert tool-call metadata. No real tool authorization or argument semantics are inferred.
 
 Report counts are case counts. Check statuses and stable reason codes appear under each case. ERROR dominates FAIL and FAIL dominates PASS. Fixture latency is distinct from elapsed harness wall time. See [extension guide](adding-evaluators.md) for registry registration and [limitations](limitations.md) for privacy boundaries.
+
+See the [versioned report JSON Schema](report-schema.md) for export instructions and Python-only validation limits.
