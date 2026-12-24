@@ -21,3 +21,5 @@ Case verdicts use ERROR before FAIL before PASS. Report counts count **cases**, 
 On invalid input, the CLI returns 2 and creates no new report. Existing files remain untouched, so use a new output path for each independent verification. For valid suites, FAIL and ERROR results are written atomically to the selected report path. A report-write error also returns 2.
 
 For a runnable example covering PASS, FAIL, and ERROR in one suite, see [mixed.yaml](../examples/mixed.yaml) and the [examples guide](../examples/README.md). It demonstrates ERROR taking precedence over FAIL in the aggregate CLI exit status.
+
+See the [suite editor schema](suite-schema.md) for the versioned JSON Schema, regeneration command and validation limitations.
