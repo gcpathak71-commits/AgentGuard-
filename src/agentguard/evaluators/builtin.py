@@ -1,4 +1,4 @@
-"""Seven deterministic checks with bounded, non-content evidence."""
+"""Deterministic checks with bounded, non-content evidence."""
 
 import json
 import math
@@ -15,9 +15,9 @@ def _exact(params: dict[str, Any], key: str) -> Any:
     return params[key]
 
 
-def _text(params: dict[str, Any], key: str) -> None:
+def _text(params: dict[str, Any], key: str, *, empty: bool = False) -> None:
     value = _exact(params, key)
-    if type(value) is not str or not 1 <= len(value) <= 16000:
+    if type(value) is not str or not (0 if empty else 1) <= len(value) <= 16000:
         raise ValueError("Invalid text")
     value.encode("utf-8")
 
@@ -58,6 +58,12 @@ def _result(check: Check, passed: bool, yes: str, no: str, evidence: dict[str, A
 def contains(check: Check, result: AgentResult) -> CheckResult:
     matched = check.params["text"] in result.output
     return _result(check, matched, "substring_present", "substring_absent", {"matched": matched})
+
+
+def exact_match(check: Check, result: AgentResult) -> CheckResult:
+    """Compare complete strings without trimming or Unicode normalization."""
+    matched = check.params["text"] == result.output
+    return _result(check, matched, "response_equal", "response_not_equal", {"matched": matched})
 
 
 def required_tools(check: Check, result: AgentResult) -> CheckResult:
@@ -148,6 +154,7 @@ def default_registry() -> Registry:
     registry = Registry()
     definitions: list[tuple[str, Callable, Callable]] = [
         ("contains", contains, lambda params: _text(params, "text")),
+        ("exact_match", exact_match, lambda params: _text(params, "text", empty=True)),
         ("required_tools", required_tools, _names),
         ("allowed_tools", allowed_tools, lambda params: _names(params, empty=True)),
         ("forbidden_tools", forbidden_tools, _names),
