@@ -12,7 +12,7 @@ DESTINATION = ROOT / "schemas" / "suite-v1.schema.json"
 
 
 def parameter_schemas() -> dict[str, dict]:
-    """Explicit structural equivalents of the seven built-in parameter validators."""
+    """Explicit structural equivalents of the built-in parameter validators."""
     text = {"type": "string", "minLength": 1, "maxLength": 16000}
     names = {
         "type": "array",
@@ -25,6 +25,7 @@ def parameter_schemas() -> dict[str, dict]:
     allowed["minItems"] = 0
     values = {
         "contains": ("text", text),
+        "exact_match": ("text", {"type": "string", "minLength": 0, "maxLength": 16000}),
         "required_tools": ("names", names),
         "allowed_tools": ("names", allowed),
         "forbidden_tools": ("names", names),

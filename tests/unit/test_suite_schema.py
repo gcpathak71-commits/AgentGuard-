@@ -83,6 +83,7 @@ def test_all_shipped_examples_validate(example):
 
 
 PARAMS = [
+    ("exact_match", {"text": ""}, {"text": False}),
     ("contains", {"text": "ok"}, {"text": ""}),
     ("no_canary", {"value": "SYNTHETIC"}, {"value": False}),
     ("required_tools", {"names": ["fixture"]}, {"names": []}),

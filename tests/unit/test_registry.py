@@ -45,7 +45,7 @@ def test_nonfinite_parameter_rejected_even_constructed_sdk_check(limit):
 
 def test_duplicate_unknown_and_fresh_defaults():
     registry = default_registry()
-    assert len(registry.types) == 7
+    assert len(registry.types) == 8
     with pytest.raises(ValueError, match="already registered"):
         registry.register("contains", lambda c, r: None, lambda p: None)
     registry.register("custom", lambda c, r: None, lambda p: None)

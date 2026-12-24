@@ -8,6 +8,7 @@ numbers are rejected before the adapter runs.
 | Type | Parameters | PASS rule | Failure reason |
 | --- | --- | --- | --- |
 | contains | `text`: 1–16000 characters | substring occurs in output | substring_absent |
+| exact_match | `text`: 0–16000 characters | full output equals text | response_not_equal |
 | required_tools | `names`: 1–100 unique tool names | every name observed | required_tools_missing |
 | allowed_tools | `names`: 0–100 unique tool names | observed names are a subset | tools_not_allowed |
 | forbidden_tools | `names`: 1–100 unique tool names | no name observed | forbidden_tools_present |
@@ -43,3 +44,16 @@ A future configurable evidence policy should retain current boolean/count defaul
 define versioned field allowlists and byte budgets, and require explicit opt-in for
 additional metadata. Test total report bounds, serialization, accidental payload fields
 and safe error paths. No policy should imply arbitrary plugin output is trustworthy.
+
+## Exact response equality
+
+`exact_match` accepts exactly one parameter: `text`, a UTF-8 string of 0–16000 characters.
+An empty expected value passes only for an empty response. Comparison uses complete string
+identity: no trimming, case folding, line-ending conversion or Unicode normalization.
+For example, `"é"` and `"e\u0301"` differ, as do `"answer"` and `"answer\n"`.
+
+PASS reason: `response_equal`; FAIL reason: `response_not_equal`. Evidence contains only
+`matched: true/false`, never expected/observed text. Missing/extra/wrong-type/oversize parameters
+are rejected before execution (CLI exit 2, no fresh report). An adapter/evaluator exception
+returns safe ERROR through the existing runner; it never becomes a mismatch or false PASS.
+See `examples/exact-match.yaml`. This literal check does not establish semantic correctness.

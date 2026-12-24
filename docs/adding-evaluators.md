@@ -32,3 +32,5 @@ Use this registry with `run_suite(suite, adapter, registry)`. A class exposing `
 Public reasons must be stable bounded codes, never exception text or content from a fixture. Evidence must not contain responses, prompts, tool arguments, canaries or arbitrary strings. The JSON writer only preserves approved numeric/boolean keys, such as `matched`, `count`, `limit` and `latency_ms`; do not assume custom evidence is exported. Future evidence-policy extensions require review.
 
 Add independent tests for PASS, FAIL, invalid params, exact boundaries and exception handling. Assert the runner turns evaluator exceptions into ERROR and that reports contain no raw content. Run `python -m pytest -q` and Ruff checks before submitting. New builtin types require strict parameter bounds and documented semantics. Trusted extensions have process permissions; registration does not create a sandbox.
+
+The built-in `exact_match` check illustrates full-string equality with strict parameters and content-free evidence; see [checks](checks.md#exact-response-equality).

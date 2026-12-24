@@ -1,0 +1,19 @@
+schema_version: 1
+name: exact-response-demo
+cases:
+  - id: complete-answer
+    input: Return the synthetic forecast fixture exactly.
+    mock_result:
+      output: "Forecast: sunny."
+    checks:
+      - id: complete
+        type: exact_match
+        params: {text: "Forecast: sunny."}
+  - id: empty-answer
+    input: Return an empty synthetic response.
+    mock_result:
+      output: ""
+    checks:
+      - id: empty
+        type: exact_match
+        params: {text: ""}

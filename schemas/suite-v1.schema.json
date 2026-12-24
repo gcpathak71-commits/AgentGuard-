@@ -157,6 +157,39 @@
             "params": {
               "additionalProperties": false,
               "properties": {
+                "text": {
+                  "maxLength": 16000,
+                  "minLength": 0,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "text"
+              ],
+              "type": "object"
+            },
+            "type": {
+              "const": "exact_match"
+            }
+          },
+          "required": [
+            "id",
+            "type",
+            "params"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "pattern": "^[A-Za-z0-9_.-]{1,80}$",
+              "title": "Id",
+              "type": "string"
+            },
+            "params": {
+              "additionalProperties": false,
+              "properties": {
                 "names": {
                   "items": {
                     "maxLength": 128,
