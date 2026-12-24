@@ -1,0 +1,21 @@
+name: Bug report
+description: Reproduce a functional defect with synthetic data
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Do not post sensitive vulnerabilities, credentials or private traces. Read SECURITY.md.
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal synthetic reproduction
+      description: Include commands, expected behavior and actual behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment and measured output
+      description: AgentGuard/Python versions, operating system, exit codes, safe error output.
+    validations:
+      required: true

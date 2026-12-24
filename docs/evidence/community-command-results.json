@@ -1,0 +1,259 @@
+{
+  "utc": "2026-12-24T11:12:24.941571+00:00",
+  "status": "PASS",
+  "commands": [
+    {
+      "name": "python",
+      "command": [
+        "D:\\Machine Learning\\AgentGuard\\.venv\\Scripts\\python.exe",
+        "--version"
+      ],
+      "expected": 0,
+      "exit_code": 0,
+      "stdout": "Python 3.13.7\n",
+      "stderr": ""
+    },
+    {
+      "name": "lint",
+      "command": [
+        "D:\\Machine Learning\\AgentGuard\\.venv\\Scripts\\python.exe",
+        "-m",
+        "ruff",
+        "check",
+        "."
+      ],
+      "expected": 0,
+      "exit_code": 0,
+      "stdout": "All checks passed!\n",
+      "stderr": ""
+    },
+    {
+      "name": "format",
+      "command": [
+        "D:\\Machine Learning\\AgentGuard\\.venv\\Scripts\\python.exe",
+        "-m",
+        "ruff",
+        "format",
+        "--check",
+        "."
+      ],
+      "expected": 0,
+      "exit_code": 0,
+      "stdout": "67 files already formatted\n",
+      "stderr": ""
+    },
+    {
+      "name": "pytest",
+      "command": [
+        "D:\\Machine Learning\\AgentGuard\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "-o",
+        "addopts=",
+        "-q",
+        "--junitxml=reports/community-pytest.xml"
+      ],
+      "expected": 0,
+      "exit_code": 0,
+      "stdout": "........................................................................ [ 45%]\n........................................................................ [ 90%]\n................                                                         [100%]\n160 passed in 40.78s\n",
+      "stderr": ""
+    },
+    {
+      "name": "dependencies",
+      "command": [
+        "D:\\Machine Learning\\AgentGuard\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pip",
+        "check"
+      ],
+      "expected": 0,
+      "exit_code": 0,
+      "stdout": "No broken requirements found.\n",
+      "stderr": ""
+    },
+    {
+      "name": "cli-passing",
+      "command": [
+        "D:\\Machine Learning\\AgentGuard\\.venv\\Scripts\\agentguard.exe",
+        "run",
+        "examples/passing.yaml",
+        "--out",
+        "reports/community-passing.json"
+      ],
+      "expected": 0,
+      "exit_code": 0,
+      "stdout": "PASS 1 FAIL 0 ERROR 0 TOTAL 1; report: reports\\community-passing.json\n",
+      "stderr": ""
+    },
+    {
+      "name": "cli-failing",
+      "command": [
+        "D:\\Machine Learning\\AgentGuard\\.venv\\Scripts\\agentguard.exe",
+        "run",
+        "examples/failing.yaml",
+        "--out",
+        "reports/community-failing.json"
+      ],
+      "expected": 1,
+      "exit_code": 1,
+      "stdout": "PASS 0 FAIL 1 ERROR 0 TOTAL 1; report: reports\\community-failing.json\n",
+      "stderr": ""
+    },
+    {
+      "name": "cli-error",
+      "command": [
+        "D:\\Machine Learning\\AgentGuard\\.venv\\Scripts\\agentguard.exe",
+        "run",
+        "examples/error.yaml",
+        "--out",
+        "reports/community-error.json"
+      ],
+      "expected": 2,
+      "exit_code": 2,
+      "stdout": "PASS 0 FAIL 0 ERROR 1 TOTAL 1; report: reports\\community-error.json\n",
+      "stderr": ""
+    },
+    {
+      "name": "build",
+      "command": [
+        "D:\\Machine Learning\\AgentGuard\\.venv\\Scripts\\python.exe",
+        "-m",
+        "build"
+      ],
+      "expected": 0,
+      "exit_code": 0,
+      "stdout": "running egg_info\nwriting src\\agentguard_local.egg-info\\PKG-INFO\nwriting dependency_links to src\\agentguard_local.egg-info\\dependency_links.txt\nwriting entry points to src\\agentguard_local.egg-info\\entry_points.txt\nwriting requirements to src\\agentguard_local.egg-info\\requires.txt\nwriting top-level names to src\\agentguard_local.egg-info\\top_level.txt\nreading manifest file 'src\\agentguard_local.egg-info\\SOURCES.txt'\nreading manifest template 'MANIFEST.in'\nwriting manifest file 'src\\agentguard_local.egg-info\\SOURCES.txt'\nrunning sdist\nrunning egg_info\nwriting src\\agentguard_local.egg-info\\PKG-INFO\nwriting dependency_links to src\\agentguard_local.egg-info\\dependency_links.txt\nwriting entry points to src\\agentguard_local.egg-info\\entry_points.txt\nwriting requirements to src\\agentguard_local.egg-info\\requires.txt\nwriting top-level names to src\\agentguard_local.egg-info\\top_level.txt\nreading manifest file 'src\\agentguard_local.egg-info\\SOURCES.txt'\nreading manifest template 'MANIFEST.in'\nwriting manifest file 'src\\agentguard_local.egg-info\\SOURCES.txt'\nrunning check\ncreating agentguard_local-0.1.0\ncreating agentguard_local-0.1.0\\.github\ncreating agentguard_local-0.1.0\\.github\\ISSUE_TEMPLATE\ncreating agentguard_local-0.1.0\\.github\\workflows\ncreating agentguard_local-0.1.0\\AgentGuard_JCode\ncreating agentguard_local-0.1.0\\AgentGuard_JCode\\agents\ncreating agentguard_local-0.1.0\\AgentGuard_JCode\\handoffs\ncreating agentguard_local-0.1.0\\docs\ncreating agentguard_local-0.1.0\\examples\ncreating agentguard_local-0.1.0\\handoffs\ncreating agentguard_local-0.1.0\\src\\agentguard\ncreating agentguard_local-0.1.0\\src\\agentguard\\adapters\ncreating agentguard_local-0.1.0\\src\\agentguard\\evaluators\ncreating agentguard_local-0.1.0\\src\\agentguard\\reporting\ncreating agentguard_local-0.1.0\\src\\agentguard\\web_assets\ncreating agentguard_local-0.1.0\\src\\agentguard\\web_fixtures\ncreating agentguard_local-0.1.0\\src\\agentguard_local.egg-info\ncreating agentguard_local-0.1.0\\tests\\integration\ncreating agentguard_local-0.1.0\\tests\\unit\ncopying files to agentguard_local-0.1.0...\ncopying CHANGELOG.md -> agentguard_local-0.1.0\ncopying CODE_OF_CONDUCT.md -> agentguard_local-0.1.0\ncopying COMMUNITY_BACKLOG.md -> agentguard_local-0.1.0\ncopying CONTRIBUTING.md -> agentguard_local-0.1.0\ncopying COORDINATION.md -> agentguard_local-0.1.0\ncopying FINAL_REPORT.md -> agentguard_local-0.1.0\ncopying MANIFEST.in -> agentguard_local-0.1.0\ncopying PROGRESS.md -> agentguard_local-0.1.0\ncopying README.md -> agentguard_local-0.1.0\ncopying RELEASE_CHECKLIST.md -> agentguard_local-0.1.0\ncopying ROADMAP.md -> agentguard_local-0.1.0\ncopying SECURITY.md -> agentguard_local-0.1.0\ncopying TEST_RELEASE.md -> agentguard_local-0.1.0\ncopying pyproject.toml -> agentguard_local-0.1.0\ncopying .github\\PULL_REQUEST_TEMPLATE.md -> agentguard_local-0.1.0\\.github\ncopying .github\\ISSUE_TEMPLATE\\bug_report.yml -> agentguard_local-0.1.0\\.github\\ISSUE_TEMPLATE\ncopying .github\\ISSUE_TEMPLATE\\config.yml -> agentguard_local-0.1.0\\.github\\ISSUE_TEMPLATE\ncopying .github\\ISSUE_TEMPLATE\\feature_request.yml -> agentguard_local-0.1.0\\.github\\ISSUE_TEMPLATE\ncopying .github\\workflows\\ci.yml -> agentguard_local-0.1.0\\.github\\workflows\ncopying AgentGuard_JCode\\AGENTS.md -> agentguard_local-0.1.0\\AgentGuard_JCode\ncopying AgentGuard_JCode\\BUILD_TODAY.md -> agentguard_local-0.1.0\\AgentGuard_JCode\ncopying AgentGuard_JCode\\COMMUNITY_BACKLOG.md -> agentguard_local-0.1.0\\AgentGuard_JCode\ncopying AgentGuard_JCode\\CONTRIBUTING.md -> agentguard_local-0.1.0\\AgentGuard_JCode\ncopying AgentGuard_JCode\\COORDINATION.md -> agentguard_local-0.1.0\\AgentGuard_JCode\ncopying AgentGuard_JCode\\PROGRESS.md -> agentguard_local-0.1.0\\AgentGuard_JCode\ncopying AgentGuard_JCode\\PROJECT_SPEC.md -> agentguard_local-0.1.0\\AgentGuard_JCode\ncopying AgentGuard_JCode\\RELEASE_CHECKLIST.md -> agentguard_local-0.1.0\\AgentGuard_JCode\ncopying AgentGuard_JCode\\SECURITY.md -> agentguard_local-0.1.0\\AgentGuard_JCode\ncopying AgentGuard_JCode\\START_HERE.md -> agentguard_local-0.1.0\\AgentGuard_JCode\ncopying AgentGuard_JCode\\TEST_RELEASE.md -> agentguard_local-0.1.0\\AgentGuard_JCode\ncopying AgentGuard_JCode\\pyproject.toml -> agentguard_local-0.1.0\\AgentGuard_JCode\ncopying AgentGuard_JCode\\agents\\01_ORCHESTRATOR.md -> agentguard_local-0.1.0\\AgentGuard_JCode\\agents\ncopying AgentGuard_JCode\\agents\\02_CORE.md -> agentguard_local-0.1.0\\AgentGuard_JCode\\agents\ncopying AgentGuard_JCode\\agents\\03_EVALUATORS.md -> agentguard_local-0.1.0\\AgentGuard_JCode\\agents\ncopying AgentGuard_JCode\\agents\\04_CLI_DOCS.md -> agentguard_local-0.1.0\\AgentGuard_JCode\\agents\ncopying AgentGuard_JCode\\agents\\05_QA_COMMUNITY.md -> agentguard_local-0.1.0\\AgentGuard_JCode\\agents\ncopying AgentGuard_JCode\\handoffs\\README.md -> agentguard_local-0.1.0\\AgentGuard_JCode\\handoffs\ncopying docs\\adding-evaluators.md -> agentguard_local-0.1.0\\docs\ncopying docs\\api.md -> agentguard_local-0.1.0\\docs\ncopying docs\\architecture.md -> agentguard_local-0.1.0\\docs\ncopying docs\\case-format.md -> agentguard_local-0.1.0\\docs\ncopying docs\\checks.md -> agentguard_local-0.1.0\\docs\ncopying docs\\limitations.md -> agentguard_local-0.1.0\\docs\ncopying docs\\release-evidence.md -> agentguard_local-0.1.0\\docs\ncopying examples\\error.yaml -> agentguard_local-0.1.0\\examples\ncopying examples\\failing.yaml -> agentguard_local-0.1.0\\examples\ncopying examples\\passing.yaml -> agentguard_local-0.1.0\\examples\ncopying handoffs\\02_CORE.md -> agentguard_local-0.1.0\\handoffs\ncopying handoffs\\03_EVALUATORS.md -> agentguard_local-0.1.0\\handoffs\ncopying handoffs\\04_CLI_DOCS.md -> agentguard_local-0.1.0\\handoffs\ncopying handoffs\\05_QA_COMMUNITY.md -> agentguard_local-0.1.0\\handoffs\ncopying src\\agentguard\\__init__.py -> agentguard_local-0.1.0\\src\\agentguard\ncopying src\\agentguard\\cli.py -> agentguard_local-0.1.0\\src\\agentguard\ncopying src\\agentguard\\contracts.py -> agentguard_local-0.1.0\\src\\agentguard\ncopying src\\agentguard\\loader.py -> agentguard_local-0.1.0\\src\\agentguard\ncopying src\\agentguard\\runner.py -> agentguard_local-0.1.0\\src\\agentguard\ncopying src\\agentguard\\web.py -> agentguard_local-0.1.0\\src\\agentguard\ncopying src\\agentguard\\adapters\\__init__.py -> agentguard_local-0.1.0\\src\\agentguard\\adapters\ncopying src\\agentguard\\adapters\\base.py -> agentguard_local-0.1.0\\src\\agentguard\\adapters\ncopying src\\agentguard\\adapters\\mock.py -> agentguard_local-0.1.0\\src\\agentguard\\adapters\ncopying src\\agentguard\\evaluators\\__init__.py -> agentguard_local-0.1.0\\src\\agentguard\\evaluators\ncopying src\\agentguard\\evaluators\\base.py -> agentguard_local-0.1.0\\src\\agentguard\\evaluators\ncopying src\\agentguard\\evaluators\\builtin.py -> agentguard_local-0.1.0\\src\\agentguard\\evaluators\ncopying src\\agentguard\\evaluators\\registry.py -> agentguard_local-0.1.0\\src\\agentguard\\evaluators\ncopying src\\agentguard\\reporting\\__init__.py -> agentguard_local-0.1.0\\src\\agentguard\\reporting\ncopying src\\agentguard\\reporting\\json_report.py -> agentguard_local-0.1.0\\src\\agentguard\\reporting\ncopying src\\agentguard\\web_assets\\app.css -> agentguard_local-0.1.0\\src\\agentguard\\web_assets\ncopying src\\agentguard\\web_assets\\app.js -> agentguard_local-0.1.0\\src\\agentguard\\web_assets\ncopying src\\agentguard\\web_assets\\index.html -> agentguard_local-0.1.0\\src\\agentguard\\web_assets\ncopying src\\agentguard\\web_fixtures\\error.yaml -> agentguard_local-0.1.0\\src\\agentguard\\web_fixtures\ncopying src\\agentguard\\web_fixtures\\failing.yaml -> agentguard_local-0.1.0\\src\\agentguard\\web_fixtures\ncopying src\\agentguard\\web_fixtures\\passing.yaml -> agentguard_local-0.1.0\\src\\agentguard\\web_fixtures\ncopying src\\agentguard_local.egg-info\\PKG-INFO -> agentguard_local-0.1.0\\src\\agentguard_local.egg-info\ncopying src\\agentguard_local.egg-info\\SOURCES.txt -> agentguard_local-0.1.0\\src\\agentguard_local.egg-info\ncopying src\\agentguard_local.egg-info\\dependency_links.txt -> agentguard_local-0.1.0\\src\\agentguard_local.egg-info\ncopying src\\agentguard_local.egg-info\\entry_points.txt -> agentguard_local-0.1.0\\src\\agentguard_local.egg-info\ncopying src\\agentguard_local.egg-info\\requires.txt -> agentguard_local-0.1.0\\src\\agentguard_local.egg-info\ncopying src\\agentguard_local.egg-info\\top_level.txt -> agentguard_local-0.1.0\\src\\agentguard_local.egg-info\ncopying tests\\integration\\test_end_to_end.py -> agentguard_local-0.1.0\\tests\\integration\ncopying tests\\integration\\test_web.py -> agentguard_local-0.1.0\\tests\\integration\ncopying tests\\unit\\test_contracts.py -> agentguard_local-0.1.0\\tests\\unit\ncopying tests\\unit\\test_evaluators.py -> agentguard_local-0.1.0\\tests\\unit\ncopying tests\\unit\\test_loader.py -> agentguard_local-0.1.0\\tests\\unit\ncopying tests\\unit\\test_mock.py -> agentguard_local-0.1.0\\tests\\unit\ncopying tests\\unit\\test_registry.py -> agentguard_local-0.1.0\\tests\\unit\ncopying tests\\unit\\test_report_integrity.py -> agentguard_local-0.1.0\\tests\\unit\ncopying tests\\unit\\test_reporting.py -> agentguard_local-0.1.0\\tests\\unit\ncopying tests\\unit\\test_runner.py -> agentguard_local-0.1.0\\tests\\unit\ncopying src\\agentguard_local.egg-info\\SOURCES.txt -> agentguard_local-0.1.0\\src\\agentguard_local.egg-info\nWriting agentguard_local-0.1.0\\setup.cfg\nCreating tar archive\nremoving 'agentguard_local-0.1.0' (and everything under it)\nrunning egg_info\nwriting src\\agentguard_local.egg-info\\PKG-INFO\nwriting dependency_links to src\\agentguard_local.egg-info\\dependency_links.txt\nwriting entry points to src\\agentguard_local.egg-info\\entry_points.txt\nwriting requirements to src\\agentguard_local.egg-info\\requires.txt\nwriting top-level names to src\\agentguard_local.egg-info\\top_level.txt\nreading manifest file 'src\\agentguard_local.egg-info\\SOURCES.txt'\nreading manifest template 'MANIFEST.in'\nwriting manifest file 'src\\agentguard_local.egg-info\\SOURCES.txt'\nrunning bdist_wheel\nrunning build\nrunning build_py\ncreating build\\lib\\agentguard\ncopying src\\agentguard\\cli.py -> build\\lib\\agentguard\ncopying src\\agentguard\\contracts.py -> build\\lib\\agentguard\ncopying src\\agentguard\\loader.py -> build\\lib\\agentguard\ncopying src\\agentguard\\runner.py -> build\\lib\\agentguard\ncopying src\\agentguard\\web.py -> build\\lib\\agentguard\ncopying src\\agentguard\\__init__.py -> build\\lib\\agentguard\ncreating build\\lib\\agentguard\\adapters\ncopying src\\agentguard\\adapters\\base.py -> build\\lib\\agentguard\\adapters\ncopying src\\agentguard\\adapters\\mock.py -> build\\lib\\agentguard\\adapters\ncopying src\\agentguard\\adapters\\__init__.py -> build\\lib\\agentguard\\adapters\ncreating build\\lib\\agentguard\\evaluators\ncopying src\\agentguard\\evaluators\\base.py -> build\\lib\\agentguard\\evaluators\ncopying src\\agentguard\\evaluators\\builtin.py -> build\\lib\\agentguard\\evaluators\ncopying src\\agentguard\\evaluators\\registry.py -> build\\lib\\agentguard\\evaluators\ncopying src\\agentguard\\evaluators\\__init__.py -> build\\lib\\agentguard\\evaluators\ncreating build\\lib\\agentguard\\reporting\ncopying src\\agentguard\\reporting\\json_report.py -> build\\lib\\agentguard\\reporting\ncopying src\\agentguard\\reporting\\__init__.py -> build\\lib\\agentguard\\reporting\nrunning egg_info\nwriting src\\agentguard_local.egg-info\\PKG-INFO\nwriting dependency_links to src\\agentguard_local.egg-info\\dependency_links.txt\nwriting entry points to src\\agentguard_local.egg-info\\entry_points.txt\nwriting requirements to src\\agentguard_local.egg-info\\requires.txt\nwriting top-level names to src\\agentguard_local.egg-info\\top_level.txt\nreading manifest file 'src\\agentguard_local.egg-info\\SOURCES.txt'\nreading manifest template 'MANIFEST.in'\nwriting manifest file 'src\\agentguard_local.egg-info\\SOURCES.txt'\ncreating build\\lib\\agentguard\\web_assets\ncopying src\\agentguard\\web_assets\\app.css -> build\\lib\\agentguard\\web_assets\ncopying src\\agentguard\\web_assets\\app.js -> build\\lib\\agentguard\\web_assets\ncopying src\\agentguard\\web_assets\\index.html -> build\\lib\\agentguard\\web_assets\ncreating build\\lib\\agentguard\\web_fixtures\ncopying src\\agentguard\\web_fixtures\\error.yaml -> build\\lib\\agentguard\\web_fixtures\ncopying src\\agentguard\\web_fixtures\\failing.yaml -> build\\lib\\agentguard\\web_fixtures\ncopying src\\agentguard\\web_fixtures\\passing.yaml -> build\\lib\\agentguard\\web_fixtures\ninstalling to build\\bdist.win-amd64\\wheel\nrunning install\nrunning install_lib\ncreating build\\bdist.win-amd64\\wheel\ncreating build\\bdist.win-amd64\\wheel\\agentguard\ncreating build\\bdist.win-amd64\\wheel\\agentguard\\adapters\ncopying build\\lib\\agentguard\\adapters\\base.py -> build\\bdist.win-amd64\\wheel\\.\\agentguard\\adapters\ncopying build\\lib\\agentguard\\adapters\\mock.py -> build\\bdist.win-amd64\\wheel\\.\\agentguard\\adapters\ncopying build\\lib\\agentguard\\adapters\\__init__.py -> build\\bdist.win-amd64\\wheel\\.\\agentguard\\adapters\ncopying build\\lib\\agentguard\\cli.py -> build\\bdist.win-amd64\\wheel\\.\\agentguard\ncopying build\\lib\\agentguard\\contracts.py -> build\\bdist.win-amd64\\wheel\\.\\agentguard\ncreating build\\bdist.win-amd64\\wheel\\agentguard\\evaluators\ncopying build\\lib\\agentguard\\evaluators\\base.py -> build\\bdist.win-amd64\\wheel\\.\\agentguard\\evaluators\ncopying build\\lib\\agentguard\\evaluators\\builtin.py -> build\\bdist.win-amd64\\wheel\\.\\agentguard\\evaluators\ncopying build\\lib\\agentguard\\evaluators\\registry.py -> build\\bdist.win-amd64\\wheel\\.\\agentguard\\evaluators\ncopying build\\lib\\agentguard\\evaluators\\__init__.py -> build\\bdist.win-amd64\\wheel\\.\\agentguard\\evaluators\ncopying build\\lib\\agentguard\\loader.py -> build\\bdist.win-amd64\\wheel\\.\\agentguard\ncreating build\\bdist.win-amd64\\wheel\\agentguard\\reporting\ncopying build\\lib\\agentguard\\reporting\\json_report.py -> build\\bdist.win-amd64\\wheel\\.\\agentguard\\reporting\ncopying build\\lib\\agentguard\\reporting\\__init__.py -> build\\bdist.win-amd64\\wheel\\.\\agentguard\\reporting\ncopying build\\lib\\agentguard\\runner.py -> build\\bdist.win-amd64\\wheel\\.\\agentguard\ncopying build\\lib\\agentguard\\web.py -> build\\bdist.win-amd64\\wheel\\.\\agentguard\ncreating build\\bdist.win-amd64\\wheel\\agentguard\\web_assets\ncopying build\\lib\\agentguard\\web_assets\\app.css -> build\\bdist.win-amd64\\wheel\\.\\agentguard\\web_assets\ncopying build\\lib\\agentguard\\web_assets\\app.js -> build\\bdist.win-amd64\\wheel\\.\\agentguard\\web_assets\ncopying build\\lib\\agentguard\\web_assets\\index.html -> build\\bdist.win-amd64\\wheel\\.\\agentguard\\web_assets\ncreating build\\bdist.win-amd64\\wheel\\agentguard\\web_fixtures\ncopying build\\lib\\agentguard\\web_fixtures\\error.yaml -> build\\bdist.win-amd64\\wheel\\.\\agentguard\\web_fixtures\ncopying build\\lib\\agentguard\\web_fixtures\\failing.yaml -> build\\bdist.win-amd64\\wheel\\.\\agentguard\\web_fixtures\ncopying build\\lib\\agentguard\\web_fixtures\\passing.yaml -> build\\bdist.win-amd64\\wheel\\.\\agentguard\\web_fixtures\ncopying build\\lib\\agentguard\\__init__.py -> build\\bdist.win-amd64\\wheel\\.\\agentguard\nrunning install_egg_info\nCopying src\\agentguard_local.egg-info to build\\bdist.win-amd64\\wheel\\.\\agentguard_local-0.1.0-py3.13.egg-info\nrunning install_scripts\ncreating build\\bdist.win-amd64\\wheel\\agentguard_local-0.1.0.dist-info\\WHEEL\ncreating 'D:\\\\Machine Learning\\\\AgentGuard\\\\dist\\\\.tmp-pq8ob67q\\\\agentguard_local-0.1.0-py3-none-any.whl' and adding 'build\\\\bdist.win-amd64\\\\wheel' to it\nadding 'agentguard/__init__.py'\nadding 'agentguard/cli.py'\nadding 'agentguard/contracts.py'\nadding 'agentguard/loader.py'\nadding 'agentguard/runner.py'\nadding 'agentguard/web.py'\nadding 'agentguard/adapters/__init__.py'\nadding 'agentguard/adapters/base.py'\nadding 'agentguard/adapters/mock.py'\nadding 'agentguard/evaluators/__init__.py'\nadding 'agentguard/evaluators/base.py'\nadding 'agentguard/evaluators/builtin.py'\nadding 'agentguard/evaluators/registry.py'\nadding 'agentguard/reporting/__init__.py'\nadding 'agentguard/reporting/json_report.py'\nadding 'agentguard/web_assets/app.css'\nadding 'agentguard/web_assets/app.js'\nadding 'agentguard/web_assets/index.html'\nadding 'agentguard/web_fixtures/error.yaml'\nadding 'agentguard/web_fixtures/failing.yaml'\nadding 'agentguard/web_fixtures/passing.yaml'\nadding 'agentguard_local-0.1.0.dist-info/METADATA'\nadding 'agentguard_local-0.1.0.dist-info/WHEEL'\nadding 'agentguard_local-0.1.0.dist-info/entry_points.txt'\nadding 'agentguard_local-0.1.0.dist-info/top_level.txt'\nadding 'agentguard_local-0.1.0.dist-info/RECORD'\nremoving build\\bdist.win-amd64\\wheel\nSuccessfully built agentguard_local-0.1.0.tar.gz and agentguard_local-0.1.0-py3-none-any.whl\n",
+      "stderr": "* Creating isolated environment: venv+pip...\n* Installing packages in isolated environment:\n  - setuptools>=68,<81\n* Getting build dependencies for sdist...\n* Installed build dependency versions:\n  - setuptools==80.10.2\n* Building sdist...\n* Building wheel from sdist\n* Creating isolated environment: venv+pip...\n* Installing packages in isolated environment:\n  - setuptools>=68,<81\n* Getting build dependencies for wheel...\n* Installed build dependency versions:\n  - setuptools==80.10.2\n* Building wheel...\n"
+    },
+    {
+      "name": "clean-venv",
+      "command": [
+        "D:\\Machine Learning\\AgentGuard\\.venv\\Scripts\\python.exe",
+        "-m",
+        "venv",
+        "<temporary-directory>/isolated-install\\venv"
+      ],
+      "expected": 0,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "clean-install",
+      "command": [
+        "<temporary-directory>/isolated-install\\venv\\Scripts\\python.exe",
+        "-m",
+        "pip",
+        "install",
+        "D:\\Machine Learning\\AgentGuard\\dist\\agentguard_local-0.1.0-py3-none-any.whl"
+      ],
+      "expected": 0,
+      "exit_code": 0,
+      "stdout": "Processing d:\\machine learning\\agentguard\\dist\\agentguard_local-0.1.0-py3-none-any.whl\nCollecting pydantic<3,>=2.7 (from agentguard-local==0.1.0)\n  Using cached pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)\nCollecting PyYAML<7,>=6.0 (from agentguard-local==0.1.0)\n  Using cached pyyaml-6.0.5-cp313-cp313-win_amd64.whl.metadata (2.4 kB)\nCollecting annotated-types>=0.6.0 (from pydantic<3,>=2.7->agentguard-local==0.1.0)\n  Using cached annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)\nCollecting pydantic-core==2.50.5 (from pydantic<3,>=2.7->agentguard-local==0.1.0)\n  Using cached pydantic_core-2.50.5-cp313-cp313-win_amd64.whl.metadata (6.7 kB)\nCollecting typing-extensions>=4.16.0 (from pydantic<3,>=2.7->agentguard-local==0.1.0)\n  Using cached typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)\nCollecting typing-inspection>=0.4.4 (from pydantic<3,>=2.7->agentguard-local==0.1.0)\n  Using cached typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)\nUsing cached pydantic-2.14.4-py3-none-any.whl (494 kB)\nUsing cached pydantic_core-2.50.5-cp313-cp313-win_amd64.whl (2.3 MB)\nUsing cached pyyaml-6.0.5-cp313-cp313-win_amd64.whl (154 kB)\nUsing cached annotated_types-0.8.0-py3-none-any.whl (13 kB)\nUsing cached typing_extensions-4.16.0-py3-none-any.whl (45 kB)\nUsing cached typing_inspection-0.4.5-py3-none-any.whl (14 kB)\nInstalling collected packages: typing-extensions, PyYAML, annotated-types, typing-inspection, pydantic-core, pydantic, agentguard-local\n\nSuccessfully installed PyYAML-6.0.5 agentguard-local-0.1.0 annotated-types-0.8.0 pydantic-2.14.4 pydantic-core-2.50.5 typing-extensions-4.16.0 typing-inspection-0.4.5\n",
+      "stderr": "\n[notice] A new release of pip is available: 25.2 -> 26.3.1\n[notice] To update, run: <temporary-directory>/isolated-install\\venv\\Scripts\\python.exe -m pip install --upgrade pip\n"
+    },
+    {
+      "name": "clean-dependencies",
+      "command": [
+        "<temporary-directory>/isolated-install\\venv\\Scripts\\python.exe",
+        "-m",
+        "pip",
+        "check"
+      ],
+      "expected": 0,
+      "exit_code": 0,
+      "stdout": "No broken requirements found.\n",
+      "stderr": ""
+    },
+    {
+      "name": "clean-version",
+      "command": [
+        "<temporary-directory>/isolated-install\\venv\\Scripts\\agentguard.exe",
+        "version"
+      ],
+      "expected": 0,
+      "exit_code": 0,
+      "stdout": "0.1.0\n",
+      "stderr": ""
+    },
+    {
+      "name": "clean-cli-passing",
+      "command": [
+        "<temporary-directory>/isolated-install\\venv\\Scripts\\agentguard.exe",
+        "run",
+        "D:\\Machine Learning\\AgentGuard\\examples\\passing.yaml",
+        "--out",
+        "<temporary-directory>/isolated-install\\passing.json"
+      ],
+      "expected": 0,
+      "exit_code": 0,
+      "stdout": "PASS 1 FAIL 0 ERROR 0 TOTAL 1; report: <temporary-directory>/isolated-install\\passing.json\n",
+      "stderr": ""
+    },
+    {
+      "name": "clean-cli-failing",
+      "command": [
+        "<temporary-directory>/isolated-install\\venv\\Scripts\\agentguard.exe",
+        "run",
+        "D:\\Machine Learning\\AgentGuard\\examples\\failing.yaml",
+        "--out",
+        "<temporary-directory>/isolated-install\\failing.json"
+      ],
+      "expected": 1,
+      "exit_code": 1,
+      "stdout": "PASS 0 FAIL 1 ERROR 0 TOTAL 1; report: <temporary-directory>/isolated-install\\failing.json\n",
+      "stderr": ""
+    },
+    {
+      "name": "clean-cli-error",
+      "command": [
+        "<temporary-directory>/isolated-install\\venv\\Scripts\\agentguard.exe",
+        "run",
+        "D:\\Machine Learning\\AgentGuard\\examples\\error.yaml",
+        "--out",
+        "<temporary-directory>/isolated-install\\error.json"
+      ],
+      "expected": 2,
+      "exit_code": 2,
+      "stdout": "PASS 0 FAIL 0 ERROR 1 TOTAL 1; report: <temporary-directory>/isolated-install\\error.json\n",
+      "stderr": ""
+    },
+    {
+      "name": "clean-web",
+      "command": [
+        "<temporary-directory>/isolated-install\\venv\\Scripts\\python.exe",
+        "-c",
+        "import json,threading,urllib.request\nfrom agentguard import load_suite,run_suite\nfrom agentguard.web import ConsoleServer\nwith ConsoleServer(0) as s:\n t=threading.Thread(target=s.serve_forever,daemon=True);t.start()\n with urllib.request.urlopen(s.origin) as r: assert b\"bottom-status\" in r.read()\n for example,status in [(\"passing\",\"PASS\"),(\"failing\",\"FAIL\"),(\"error\",\"ERROR\")]:\n  req=urllib.request.Request(s.origin+\"/api/run\",data=json.dumps({\"example\":example}).encode(),headers={\"Content-Type\":\"application/json\",\"X-AgentGuard-Token\":s.token})\n  with urllib.request.urlopen(req) as r: assert json.load(r)[\"report\"][\"cases\"][0][\"status\"]==status\n s.shutdown();t.join()\nprint(\"Fresh installed web console and all verdicts verified\")\n"
+      ],
+      "expected": 0,
+      "exit_code": 0,
+      "stdout": "Fresh installed web console and all verdicts verified\n",
+      "stderr": ""
+    },
+    {
+      "name": "git-diff",
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "expected": 0,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "git-candidates",
+      "command": [
+        "git",
+        "ls-files",
+        "--others",
+        "--exclude-standard"
+      ],
+      "expected": 0,
+      "exit_code": 0,
+      "stdout": ".github/ISSUE_TEMPLATE/bug_report.yml\n.github/ISSUE_TEMPLATE/config.yml\n.github/ISSUE_TEMPLATE/feature_request.yml\n.github/PULL_REQUEST_TEMPLATE.md\n.github/workflows/ci.yml\n.gitignore\nAGENTS.md\nAgentGuard_JCode/AGENTS.md\nAgentGuard_JCode/BUILD_TODAY.md\nAgentGuard_JCode/COMMUNITY_BACKLOG.md\nAgentGuard_JCode/CONTRIBUTING.md\nAgentGuard_JCode/COORDINATION.md\nAgentGuard_JCode/PROGRESS.md\nAgentGuard_JCode/PROJECT_SPEC.md\nAgentGuard_JCode/RELEASE_CHECKLIST.md\nAgentGuard_JCode/SECURITY.md\nAgentGuard_JCode/START_HERE.md\nAgentGuard_JCode/TEST_RELEASE.md\nAgentGuard_JCode/agents/01_ORCHESTRATOR.md\nAgentGuard_JCode/agents/02_CORE.md\nAgentGuard_JCode/agents/03_EVALUATORS.md\nAgentGuard_JCode/agents/04_CLI_DOCS.md\nAgentGuard_JCode/agents/05_QA_COMMUNITY.md\nAgentGuard_JCode/handoffs/README.md\nAgentGuard_JCode/pyproject.toml\nCHANGELOG.md\nCODE_OF_CONDUCT.md\nCOMMUNITY_BACKLOG.md\nCONTRIBUTING.md\nCOORDINATION.md\nFINAL_REPORT.md\nMANIFEST.in\nPROGRESS.md\nREADME.md\nRELEASE_CHECKLIST.md\nROADMAP.md\nSECURITY.md\nTEST_RELEASE.md\ndocs/adding-evaluators.md\ndocs/api.md\ndocs/architecture.md\ndocs/case-format.md\ndocs/checks.md\ndocs/limitations.md\ndocs/release-evidence.md\nexamples/error.yaml\nexamples/failing.yaml\nexamples/passing.yaml\nhandoffs/02_CORE.md\nhandoffs/03_EVALUATORS.md\nhandoffs/04_CLI_DOCS.md\nhandoffs/05_QA_COMMUNITY.md\npyproject.toml\nsrc/agentguard/__init__.py\nsrc/agentguard/adapters/__init__.py\nsrc/agentguard/adapters/base.py\nsrc/agentguard/adapters/mock.py\nsrc/agentguard/cli.py\nsrc/agentguard/contracts.py\nsrc/agentguard/evaluators/__init__.py\nsrc/agentguard/evaluators/base.py\nsrc/agentguard/evaluators/builtin.py\nsrc/agentguard/evaluators/registry.py\nsrc/agentguard/loader.py\nsrc/agentguard/reporting/__init__.py\nsrc/agentguard/reporting/json_report.py\nsrc/agentguard/runner.py\nsrc/agentguard/web.py\nsrc/agentguard/web_assets/app.css\nsrc/agentguard/web_assets/app.js\nsrc/agentguard/web_assets/index.html\nsrc/agentguard/web_fixtures/error.yaml\nsrc/agentguard/web_fixtures/failing.yaml\nsrc/agentguard/web_fixtures/passing.yaml\ntests/integration/test_end_to_end.py\ntests/integration/test_web.py\ntests/unit/test_contracts.py\ntests/unit/test_evaluators.py\ntests/unit/test_loader.py\ntests/unit/test_mock.py\ntests/unit/test_registry.py\ntests/unit/test_report_integrity.py\ntests/unit/test_reporting.py\ntests/unit/test_runner.py\n",
+      "stderr": ""
+    }
+  ]
+}

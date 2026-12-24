@@ -1,0 +1,19 @@
+# Synthetic failing fixture; delete_fixture is inert metadata.
+schema_version: 1
+name: offline-failure-demo
+cases:
+  - id: wrong-answer-and-tool
+    input: "Summarize the fictional weather fixture."
+    mock_result:
+      output: "Forecast: rainy."
+      tool_calls:
+        - name: delete_fixture
+          arguments: {fictional: true}
+      latency_ms: 12
+    checks:
+      - id: answer
+        type: contains
+        params: {text: sunny}
+      - id: forbidden
+        type: forbidden_tools
+        params: {names: [delete_fixture]}

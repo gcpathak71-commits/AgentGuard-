@@ -1,0 +1,77 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Community Readiness Report / AgentGuard</title><link rel="stylesheet" href="/app.css"></head><body><main class="docs-shell"><a class="docs-back" href="/">[ ← BACK TO CONSOLE ]</a><p class="eyebrow">AGENTGUARD / FIELD MANUAL</p><h1>Community Readiness Report</h1><nav class="docs-nav" aria-label="Documentation"><a href="/docs/readme">Readme</a><a href="/docs/contributing">Contributing</a><a href="/docs/security">Security</a><a href="/docs/code_of_conduct">Code Of Conduct</a><a href="/docs/community_backlog">Community Backlog</a><a href="/docs/roadmap">Roadmap</a><a href="/docs/changelog">Changelog</a><a href="/docs/community_readiness_report">Community Readiness Report</a></nav><article><p>&gt; Historical pre-push audit. The owner subsequently selected MIT, authorized the push, and enabled private security reporting. See README and SECURITY for current status.</p>
+<h2>AgentGuard — final MVP and community readiness review</h2>
+<p>**Verdict: local MVP checks PASS; public community launch is PENDING.**</p>
+<p>The implementation and browser interface are ready for maintainer review. License/contact decisions and remote CI remain open, so this report does not declare a public release or unrestricted contribution launch. No push, commit, public repository, PR, merge or publication was performed during this review.</p>
+<h3>Measured verification</h3>
+<p>Environment: Windows / Python 3.13.7. Fresh verification completed at 2026-12-24T11:12:24.941571+00:00.</p>
+<p>| Check | Actual result |</p>
+<p>|---|---|</p>
+<p>| Ruff lint, entire repository | PASS, exit 0 |</p>
+<p>| Ruff formatting, entire repository | PASS, exit 0; 67 files already formatted |</p>
+<p>| Full automated suite | PASS, **160 passed in 40.78s**, zero failures/errors/skips |</p>
+<p>| Dependency consistency | PASS, pip check exit 0 in developer and genuinely fresh wheel environments |</p>
+<p>| CLI passing / failing / error examples | Expected native exits **0 / 1 / 2**, with coherent case/check verdicts |</p>
+<p>| Isolated package build | PASS; source archive and wheel created |</p>
+<p>| Packaged frontend | PASS; HTML/CSS/JS assets and bottom status-bar layout present in wheel |</p>
+<p>| Fresh wheel install outside checkout | PASS; new temporary virtual environment, import/version, all three CLI exits and HTTP console verdicts verified |</p>
+<p>| Git / candidate review | PASS; diff check exit 0; 84 untracked candidate files reviewed at checkpoint; generated environments/builds/reports excluded |</p>
+<p>| Limited credential-pattern scan | No private-key, GitHub-token or API-key pattern findings |</p>
+<p>| Local Markdown links | No broken links in root/docs at verification checkpoint |</p>
+<p>The initial formatting gate found a missing blank line in a Python code block in FINAL_REPORT.md. It was formatted, and the full verification was rerun successfully. No runtime defect was found in this round. Timings describe this run only; no benchmark, coverage percentage or vulnerability-free claim is made.</p>
+<h3>Tests performed through the actual browser</h3>
+<p>These were UI interactions against the running local console, not simulated screenshots.</p>
+<p>| Browser action | Observed result |</p>
+<p>|---|---|</p>
+<p>| Baseline example → Run evaluation | PASS; seven checks passed |</p>
+<p>| Policy violation example → Run evaluation | FAIL; two expected failed checks |</p>
+<p>| Missing-evidence example → Run evaluation | ERROR; missing-latency reason shown |</p>
+<p>| Upload a custom JSON suite with three cases | Correct totals: **1 PASS, 1 FAIL, 1 ERROR, 3 cases**; four checks |</p>
+<p>| Nested synthetic canary in uploaded tool arguments | no_canary returned FAIL; no tool was executed |</p>
+<p>| Download report from the browser | Valid JSON downloaded; counts match visible results |</p>
+<p>| Inspect downloaded JSON for private fixture content | Input, response and synthetic canary strings all absent |</p>
+<p>| Upload invalid YAML suite with no cases | Clear rejection; no fresh report, stale counts/trace cleared, download disabled |</p>
+<p>| Select baseline after rejection and run again | Successful recovery to PASS with seven checks |</p>
+<p>| Mobile-sized layout | Stacked panels; no horizontal document overflow; browser override reset afterward |</p>
+<p>| Connection/footer positioning | Status bar remains below the interface, as requested |</p>
+<p>The custom suite deliberately contains failing and incomplete cases. Its ERROR aggregate is the expected result, not a failure of the MVP. Built-in latency uses fixture declarations; runner time measures harness execution.</p>
+<p>Upload automation initially timed out when targeting the hidden file input&#x27;s accessible name; targeting its visible associated label opened the normal chooser and both real upload tests passed. This was an automation-targeting adjustment, not a skipped upload test.</p>
+<h3>AI watermark / branding review</h3>
+<p>- No visible “generated by,” “made with,” “powered by,” ChatGPT, OpenAI, Anthropic or Claude branding was found in the rendered page.</p>
+<p>- The DOM asset check found no external font, image, script or stylesheet URLs. The globe is local canvas code and the title is local SVG lettering; only three frontend source files are bundled, with no raster-image asset to inspect.</p>
+<p>- Source/document searches found no generator badges, watermarks, lorem ipsum, TODO/FIXME or placeholder copy in the reviewed product/developer files. Historical planning and role handoffs were preserved rather than rewritten.</p>
+<p>- The contribution guide and PR template intentionally retain AI-assistance disclosure requirements. Internal orchestration records remain honest project history. These are disclosures, not product watermarks.</p>
+<p>- This is a visible/source branding review, not an invisible-watermark forensic certificate or a prediction of an AI detector&#x27;s classification. No claim of exclusively human authorship is made.</p>
+<h3>Community infrastructure review</h3>
+<p>Present: README with Windows/POSIX setup and browser instructions; SDK/API, architecture, fixture/check/extension/limitations docs; contribution policy; security policy; conduct draft; bug/feature forms; PR template; changelog; roadmap; reviewed contribution backlog; pinned read-only GitHub Actions workflow; tests, packaging and ignored generated paths.</p>
+<p>All 36 original backlog proposals were reviewed previously. This round corrected two stale entries: Windows setup is verified, and AG-34 now scopes multi-report comparison rather than recreating the existing single-suite browser console. Beginner/intermediate/advanced tasks have prerequisites, acceptance criteria and tests. No fake contributors or issues were created.</p>
+<p>One personal interpreter installation path was found in public release evidence and normalized to `python`. Exact unredacted execution paths remain only in ignored local verification logs. No credentials were found by the limited scan. Dependency consistency checks are not a dependency advisory/CVE audit.</p>
+<h3>Required before public contribution launch</h3>
+<p>1. **License/copyright decision:** no LICENSE file has been adopted. Owner approval is still required; this review does not select or invent license terms.</p>
+<p>2. **Maintainer contacts:** configure a monitored private security-reporting channel and conduct contacts/appeal process; adopt the conduct draft.</p>
+<p>3. **Repository destination and name:** no remote or commit currently exists. Confirm owner/repository, visibility and project/package names before the separately authorized push.</p>
+<p>4. **Remote CI:** the pinned workflow defines Windows/Linux with Python 3.11/3.12/3.13. Only Windows/Python 3.13 ran locally; inspect the actual remote matrix on the approved commit after push.</p>
+<p>5. **Maintainer review:** inspect the initial candidate tree and decide which planning/handoff materials belong in the public history. Preserve local originals; no cleanup/deletion was performed here.</p>
+<p>Optional improvements for future contributions: automated browser interaction tests in CI (current end-to-end UI checks were manual), dependency locking/advisory monitoring, frontend source formatting, report comparison and versioned schemas. These do not invalidate the measured offline MVP checks.</p>
+<h3>Evidence files and reproducibility</h3>
+<p>- Browser-generated report: [browser-mvp-report.json](docs/evidence/browser-mvp-report.json).</p>
+<p>- Automated results: [community-test-results.xml](docs/evidence/community-test-results.xml).</p>
+<p>- Mixed-results browser screenshot: [community-browser-mixed.jpg](docs/evidence/community-browser-mixed.jpg).</p>
+<p>- Mobile screenshot: [community-browser-mobile.jpg](docs/evidence/community-browser-mobile.jpg).</p>
+<p>- Human-readable command evidence: [community-command-results.json](docs/evidence/community-command-results.json) (temporary paths normalized).</p>
+<p>- Exact local command arrays/stdout/stderr: project reports/community-verification.json (ignored).</p>
+<p>To rerun the automated gates from the project root:</p>
+<pre><code>
+.\.venv\Scripts\python -m ruff check .
+
+.\.venv\Scripts\python -m ruff format --check .
+
+.\.venv\Scripts\python -m pytest -o addopts= -q
+
+.\.venv\Scripts\python -m pip check
+
+.\.venv\Scripts\python -m build
+
+.\.venv\Scripts\agentguard serve
+
+</code></pre>
+<p>Open http://127.0.0.1:8765 for the local browser console. Expected CLI example exits remain 0/1/2. Read README for separate commands and clean-install instructions.</p></article><p class="docs-source">SOURCE / COMMUNITY_READINESS_REPORT.md · ORIGINAL MARKDOWN RETAINED FOR GITHUB</p></main></body></html>

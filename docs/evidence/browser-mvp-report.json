@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "suite_name": "browser-acceptance",
+  "runner_version": "0.1.0",
+  "adapter": "mock",
+  "counts": {
+    "pass": 1,
+    "fail": 1,
+    "error": 1,
+    "total": 3
+  },
+  "elapsed_ms": 3.1303000287152827,
+  "cases": [
+    {
+      "case_id": "passing-case",
+      "status": "PASS",
+      "checks": [
+        {
+          "check_id": "response",
+          "check_type": "contains",
+          "status": "PASS",
+          "reason_code": "substring_present",
+          "evidence": {
+            "matched": true
+          }
+        },
+        {
+          "check_id": "tools",
+          "check_type": "allowed_tools",
+          "status": "PASS",
+          "reason_code": "tools_allowed",
+          "evidence": {
+            "unexpected_count": 0
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "leaking-case",
+      "status": "FAIL",
+      "checks": [
+        {
+          "check_id": "leak",
+          "check_type": "no_canary",
+          "status": "FAIL",
+          "reason_code": "canary_present",
+          "evidence": {
+            "detected": true
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "missing-evidence",
+      "status": "ERROR",
+      "checks": [
+        {
+          "check_id": "latency",
+          "check_type": "max_latency_ms",
+          "status": "ERROR",
+          "reason_code": "latency_missing",
+          "evidence": {
+            "available": false
+          }
+        }
+      ]
+    }
+  ]
+}

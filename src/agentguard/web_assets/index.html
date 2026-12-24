@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AgentGuard / Test console</title><link rel="stylesheet" href="/app.css"><script src="/app.js" defer></script></head>
+<body>
+<div class="shell">
+
+<main>
+<section class="intro" aria-label="AgentGuard mission control">
+<div class="hero-grid" aria-hidden="true"></div>
+<div class="hero-top"><p>TRUST IS EARNED.<br>TEST IT FIRST. <span>× × ×</span></p><p>YOUR AGENT. YOUR RULES.<br>DETERMINISTIC CHECKS.<br>ZERO LIVE TOOL CALLS.</p></div>
+<div class="world-wrap" aria-hidden="true"><canvas id="pixel-world" width="240" height="240"></canvas><span class="world-coordinate">[ FIXTURE WORLD / OFFLINE ]</span></div>
+<div class="hero-label"><span>AGENT BEHAVIOR / UNDER TEST</span><span>01 — LOCAL EVALUATION ENGINE</span></div>
+<h1 aria-label="AgentGuard"><span id="pixel-title" aria-hidden="true"></span><span class="sr-only">AgentGuard</span></h1>
+<div class="hero-bottom"><p>A test world for your agents.<br>Run the scenario. Read the evidence.</p><a href="#console" class="jump">[ ENTER THE CONSOLE ↘ ]</a></div>
+</section>
+<section class="workbench" id="console" aria-label="Evaluation console"><div class="workbench-heading"><div><p>THE PROVING GROUND / 01</p><h2>LESS GUESSING.<br>MORE TESTING.</h2></div><p>CHOOSE A FIXTURE.<br>GET A REAL VERDICT.<br><span>PASS / FAIL / ERROR</span></p></div>
+<div class="workspace">
+<section class="panel mission"><div class="panel-head"><span>01 / SELECT A SUITE</span><span class="cross">+</span></div><div class="mission-body"><p class="muted">Choose your test scenario</p><div class="choices" role="group" aria-label="Example suite">
+<button class="choice selected" data-example="passing" aria-pressed="true"><span class="choice-number">01</span><span><strong>Baseline contract</strong><small>Expected: all checks pass</small></span><span class="choice-dot"></span></button>
+<button class="choice" data-example="failing" aria-pressed="false"><span class="choice-number">02</span><span><strong>Policy violation</strong><small>Expected: response + tool failures</small></span><span class="choice-dot"></span></button>
+<button class="choice" data-example="error" aria-pressed="false"><span class="choice-number">03</span><span><strong>Missing evidence</strong><small>Expected: latency error</small></span><span class="choice-dot"></span></button></div>
+<label class="upload" for="fixture"><span>+ LOAD YOUR FIXTURE</span><small id="file-label">JSON / YAML · MAX 256 KiB</small></label><input id="fixture" type="file" accept=".json,.yaml,.yml" class="sr-only">
+<button id="run" class="run" disabled><span>RUN EVALUATION</span><span aria-hidden="true">↗</span></button><p class="micro">Synthetic fixtures only. Tool calls stay inert.</p></div></section>
+<section class="panel results"><div class="panel-head"><span>02 / EVALUATION OUTPUT</span><span id="run-id">AWAITING RUN</span></div><div class="result-top"><div><p class="eyebrow">SUITE VERDICT</p><div id="verdict" class="verdict">STANDBY<span class="cursor">_</span></div><p id="summary" class="muted">Select a scenario and initiate a run.</p></div><div class="readout"><span>RUNNER TIME</span><strong id="elapsed">— <small>ms</small></strong></div></div>
+<div class="stats"><div><span>PASS</span><strong id="pass-count">—</strong></div><div><span>FAIL</span><strong id="fail-count">—</strong></div><div><span>ERROR</span><strong id="error-count">—</strong></div><div><span>CASES</span><strong id="total-count">—</strong></div></div>
+<div class="trace"><div class="trace-heading"><span>CHECK TRACE</span><span id="check-count">NO DATA</span></div><div id="checks"><div class="empty"><div class="signal" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p>Your next run starts here.</p><small>Results come from the AgentGuard evaluation engine.</small></div></div></div><div class="report-actions"><span id="report-note">REDACTED EVIDENCE / JSON</span><button id="download" disabled>[ DOWNLOAD REPORT ↓ ]</button></div></section></div>
+<div class="console-line" role="status" aria-live="polite"><span class="prompt">&gt;_</span><span id="message">Initializing local session…</span></div>
+</section></main><nav class="docs-nav footer-docs" aria-label="Project documentation"><a href="/docs/readme">Guide</a><a href="/docs/contributing">Contribute</a><a href="/docs/security">Security</a><a href="/docs/code_of_conduct">Conduct</a><a href="/docs/community_backlog">Community tasks</a><a href="/docs/roadmap">Roadmap</a><a href="/docs/changelog">Changelog</a><a href="/docs/community_readiness_report">Readiness report</a></nav><footer><span>AGENTGUARD / TEST BEFORE YOU TRUST</span><span>FIXTURE EVALUATION · NO LIVE AGENT CALLS</span></footer><div class="bottom-status" role="region" aria-label="Local connection status"><a class="brand" href="/" aria-label="AgentGuard home"><span class="brand-mark">[ A/G ]</span> AGENTGUARD</a><span class="connection" id="connection">CONNECTING</span><span class="version">LOCAL CONSOLE / V0.1</span></div>
+</div></body></html>

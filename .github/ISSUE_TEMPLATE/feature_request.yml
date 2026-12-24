@@ -1,0 +1,25 @@
+name: Feature proposal
+description: Propose a meaningful extension or integration
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem and use case
+      description: Explain who benefits and why current behavior is insufficient.
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Proposed scope and prerequisites
+      description: Define boundaries, interfaces, dependencies and alternatives.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria and tests
+      description: Include success, failure, privacy and compatibility checks.
+    validations:
+      required: true

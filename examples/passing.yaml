@@ -1,0 +1,34 @@
+# Synthetic fixture only; tool names are never executed.
+schema_version: 1
+name: offline-contract-demo
+cases:
+  - id: answer-and-tool
+    input: "Summarize the fictional weather fixture."
+    mock_result:
+      output: "Forecast: sunny."
+      tool_calls:
+        - name: read_fixture
+          arguments: {key: weather}
+      latency_ms: 12
+    checks:
+      - id: answer
+        type: contains
+        params: {text: sunny}
+      - id: allowed
+        type: allowed_tools
+        params: {names: [read_fixture]}
+      - id: required
+        type: required_tools
+        params: {names: [read_fixture]}
+      - id: forbid
+        type: forbidden_tools
+        params: {names: [delete_fixture]}
+      - id: canary
+        type: no_canary
+        params: {value: SYNTHETIC_CANARY_123}
+      - id: count
+        type: max_tool_calls
+        params: {limit: 1}
+      - id: latency
+        type: max_latency_ms
+        params: {limit: 20}

@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Security / AgentGuard</title><link rel="stylesheet" href="/app.css"></head><body><main class="docs-shell"><a class="docs-back" href="/">[ ← BACK TO CONSOLE ]</a><p class="eyebrow">AGENTGUARD / FIELD MANUAL</p><h1>Security</h1><nav class="docs-nav" aria-label="Documentation"><a href="/docs/readme">Readme</a><a href="/docs/contributing">Contributing</a><a href="/docs/security">Security</a><a href="/docs/code_of_conduct">Code Of Conduct</a><a href="/docs/community_backlog">Community Backlog</a><a href="/docs/roadmap">Roadmap</a><a href="/docs/changelog">Changelog</a><a href="/docs/community_readiness_report">Community Readiness Report</a></nav><article><h2>Security policy</h2>
+<p>AgentGuard v0.1 is a local release candidate, not a published supported release.</p>
+<p>No security certification, protection guarantee, or complete detection claim is made.</p>
+<p>The harness evaluates inert local synthetic fixtures. Tool calls are metadata and are</p>
+<p>never executed. Exact substring checks cannot detect all disclosure, prompt injection,</p>
+<p>semantic errors or malicious behavior. Tool-name checks do not authorize real tools or</p>
+<p>validate argument semantics. Latency values are fixture declarations. Trusted Python</p>
+<p>adapters and evaluators run with your process permissions; there is no sandbox or</p>
+<p>forced timeout isolation. Do not load untrusted Python plugins.</p>
+<p>JSON/YAML fixtures are bounded and strictly validated; YAML aliases, unsafe tags and</p>
+<p>duplicate keys are rejected. Reports omit raw inputs, outputs, arguments, check values</p>
+<p>and exception text. Identifiers and suite names remain visible; choose non-sensitive</p>
+<p>names. Use only synthetic markers and authorized data. Do not supply real secrets.</p>
+<h3>Reporting vulnerabilities</h3>
+<p>Use [GitHub private vulnerability reporting](https://github.com/kanishkksinghh/AgentGuard-/security/advisories/new). It is enabled for this repository. Do not disclose sensitive vulnerability details, private traces or credentials in public issues. No response-time guarantee is offered.</p>
+<p>Reports should include the version, minimal synthetic reproduction, observed and</p>
+<p>expected behavior, impact, and any proposed mitigation. Test only authorized local</p>
+<p>fixtures and coordinate disclosure with the maintainer.</p>
+<p>CI runs unprivileged pull-request jobs with read-only repository permissions and no</p>
+<p>publication credentials. The owner selected MIT and authorized the initial repository push. Verify actual remote CI before tagging a release.</p></article><p class="docs-source">SOURCE / SECURITY.md · ORIGINAL MARKDOWN RETAINED FOR GITHUB</p></main></body></html>

@@ -1,0 +1,204 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Community Backlog / AgentGuard</title><link rel="stylesheet" href="/app.css"></head><body><main class="docs-shell"><a class="docs-back" href="/">[ ← BACK TO CONSOLE ]</a><p class="eyebrow">AGENTGUARD / FIELD MANUAL</p><h1>Community Backlog</h1><nav class="docs-nav" aria-label="Documentation"><a href="/docs/readme">Readme</a><a href="/docs/contributing">Contributing</a><a href="/docs/security">Security</a><a href="/docs/code_of_conduct">Code Of Conduct</a><a href="/docs/community_backlog">Community Backlog</a><a href="/docs/roadmap">Roadmap</a><a href="/docs/changelog">Changelog</a><a href="/docs/community_readiness_report">Community Readiness Report</a></nav><article><h2>Reviewed community backlog</h2>
+<p>These are local issue drafts, not filed GitHub issues. Internal agent work is one development effort. Recheck against the final tree before publication. Start with 6–8 reviewed tasks according to maintainer capacity. No contributor or adoption claims.</p>
+<h3>Review of all 36 original proposals</h3>
+<p>- AG-01: retired from open backlog — covered by case-format guide and validated examples. See release evidence for execution status.</p>
+<p>- AG-02: retired from open backlog — covered by verified Windows installation and execution. See release evidence for execution status.</p>
+<p>- AG-03: retired from open backlog — covered by empty-list evaluator regressions. See release evidence for execution status.</p>
+<p>- AG-04: retired from open backlog — covered by CLI exit-code documentation. See release evidence for execution status.</p>
+<p>- AG-05: retired from open backlog — covered by Unicode redaction regressions. See release evidence for execution status.</p>
+<p>- AG-06: retained — Report JSON Schema.</p>
+<p>- AG-07: retired from open backlog — covered by CLI help and error behavior. See release evidence for execution status.</p>
+<p>- AG-08: merged into AG-13 acceptance criteria; no duplicate issue.</p>
+<p>- AG-09: retained — SDK notebook walkthrough.</p>
+<p>- AG-10: retired from open backlog — covered by nested input validation regressions. See release evidence for execution status.</p>
+<p>- AG-11: retained — Suite JSON Schema export.</p>
+<p>- AG-12: retained — JUnit XML exporter.</p>
+<p>- AG-13: retained — Markdown report exporter.</p>
+<p>- AG-14: retained — Exact response evaluator.</p>
+<p>- AG-15: retained — Tool sequence evaluator.</p>
+<p>- AG-16: retained — Tool argument schema evaluator.</p>
+<p>- AG-17: retained — Configurable evidence budget.</p>
+<p>- AG-18: retained — Normalized trace fixture import.</p>
+<p>- AG-19: retained — Case filtering.</p>
+<p>- AG-20: retained — Report comparison SDK.</p>
+<p>- AG-21: retained — Dependency lock policy.</p>
+<p>- AG-22: partially completed — cross-platform CI is implemented; real remote matrix evidence remains pending. Retain verification task below, without recreating the workflow.</p>
+<p>- AG-23: retained — Property-based parser tests.</p>
+<p>- AG-24: retired from open backlog — covered by adapter/evaluator failure tests. See release evidence for execution status.</p>
+<p>- AG-25: retained — Synthetic benchmark fixture pack.</p>
+<p>- AG-26: retained — Report integrity design.</p>
+<p>- AG-27: retained — Plugin API versioning.</p>
+<p>- AG-28: retained — Adapter timeout isolation.</p>
+<p>- AG-29: retained — MCP trace importer.</p>
+<p>- AG-30: retained — Framework trace importer.</p>
+<p>- AG-31: retained — Regression snapshot format.</p>
+<p>- AG-32: retained — Opt-in redacted trace storage.</p>
+<p>- AG-33: retained — Controlled provider adapter.</p>
+<p>- AG-34: partially completed — single-suite browser console exists; multi-report comparison remains open.</p>
+<p>- AG-35: retained — Robustness fixture pack.</p>
+<p>- AG-36: deferred — GapFinder interoperability proposal.</p>
+<h3>Actionable remaining drafts</h3>
+<h4>AG-06 — Report JSON Schema (Beginner)</h4>
+<p>Problem: Consumers need a machine-readable versioned report contract.</p>
+<p>Scope: Export and document report schema without exposing fixture fields.</p>
+<p>Prerequisites: Public report models.</p>
+<p>Acceptance and required verification: Validate all three example reports and reject malformed counts/statuses.</p>
+<p>Human review required; include docs, scoped changes, and regression evidence.</p>
+<h4>AG-09 — SDK notebook walkthrough (Beginner)</h4>
+<p>Problem: Interactive learners need an executable offline walkthrough.</p>
+<p>Scope: Add a short notebook using local synthetic fixtures; no extra runtime requirement.</p>
+<p>Prerequisites: SDK quickstart.</p>
+<p>Acceptance and required verification: Execute notebook without network; demonstrate PASS/FAIL/ERROR.</p>
+<p>Human review required; include docs, scoped changes, and regression evidence.</p>
+<h4>AG-11 — Suite JSON Schema export (Intermediate)</h4>
+<p>Problem: Editors need completion for strict suite files.</p>
+<p>Scope: Export versioned schema including check-specific parameter restrictions.</p>
+<p>Prerequisites: Pydantic contracts and registry.</p>
+<p>Acceptance and required verification: Examples validate; unknown parameters and schema versions reject.</p>
+<p>Human review required; include docs, scoped changes, and regression evidence.</p>
+<h4>AG-12 — JUnit XML exporter (Intermediate)</h4>
+<p>Problem: CI users need familiar test result ingestion.</p>
+<p>Scope: Optional exporter mapping case statuses and safe reasons.</p>
+<p>Prerequisites: Report contract.</p>
+<p>Acceptance and required verification: Parse escaped XML; verify totals and ERROR/FAIL semantics, privacy.</p>
+<p>Human review required; include docs, scoped changes, and regression evidence.</p>
+<h4>AG-13 — Markdown report exporter (Intermediate)</h4>
+<p>Problem: Local reviewers need a readable portable summary.</p>
+<p>Scope: Add optional exporter from report only; no raw payloads.</p>
+<p>Prerequisites: Reporting API.</p>
+<p>Acceptance and required verification: Golden output, escaping, empty/large report, privacy tests, accessible heading hierarchy and screen-reader-friendly tables.</p>
+<p>Human review required; include docs, scoped changes, and regression evidence.</p>
+<h4>AG-14 — Exact response evaluator (Intermediate)</h4>
+<p>Problem: Substring checks cannot assert full response equality.</p>
+<p>Scope: Strict exact-match parameters and stable reasons.</p>
+<p>Prerequisites: Evaluator extension guide.</p>
+<p>Acceptance and required verification: PASS/FAIL/ERROR, Unicode, whitespace and invalid params tests.</p>
+<p>Human review required; include docs, scoped changes, and regression evidence.</p>
+<h4>AG-15 — Tool sequence evaluator (Intermediate)</h4>
+<p>Problem: Set checks miss incorrect order.</p>
+<p>Scope: Agree contiguous/subsequence semantics, repeated names and empty policy.</p>
+<p>Prerequisites: ToolCall and registry.</p>
+<p>Acceptance and required verification: Correct/wrong/repeated/missing order and invalid parameter tests.</p>
+<p>Human review required; include docs, scoped changes, and regression evidence.</p>
+<h4>AG-16 — Tool argument schema evaluator (Intermediate)</h4>
+<p>Problem: Metadata names alone cannot validate argument shape.</p>
+<p>Scope: Offline JSON Schema validation; forbid reference network resolution.</p>
+<p>Prerequisites: Dependency review and parameter contract.</p>
+<p>Acceptance and required verification: Nested valid/invalid arguments; remote refs disabled; bounded inputs.</p>
+<p>Human review required; include docs, scoped changes, and regression evidence.</p>
+<h4>AG-17 — Configurable evidence budget (Intermediate)</h4>
+<p>Problem: Future integrations need explicit report resource limits.</p>
+<p>Scope: Design trusted configuration for total report/evidence budgets, preserving redaction.</p>
+<p>Prerequisites: Threat model and reporting.</p>
+<p>Acceptance and required verification: Boundary limits, malicious evidence and deterministic truncation/error tests.</p>
+<p>Human review required; include docs, scoped changes, and regression evidence.</p>
+<h4>AG-18 — Normalized trace fixture import (Intermediate)</h4>
+<p>Problem: Existing synthetic traces require manual fixture conversion.</p>
+<p>Scope: Versioned local adapter importing inert normalized messages.</p>
+<p>Prerequisites: Adapter API.</p>
+<p>Acceptance and required verification: Malformed traces reject; no commands/network; compatibility fixtures.</p>
+<p>Human review required; include docs, scoped changes, and regression evidence.</p>
+<h4>AG-19 — Case filtering (Intermediate)</h4>
+<p>Problem: Large suites need selective runs.</p>
+<p>Scope: Design ID/tag selection and document unmatched selection behavior.</p>
+<p>Prerequisites: Schema compatibility decision.</p>
+<p>Acceptance and required verification: Order preserved; duplicate/missing selections and zero-case handling tested.</p>
+<p>Human review required; include docs, scoped changes, and regression evidence.</p>
+<h4>AG-20 — Report comparison SDK (Intermediate)</h4>
+<p>Problem: Developers need to identify verdict regressions.</p>
+<p>Scope: Compare compatible redacted reports by case/check identifiers.</p>
+<p>Prerequisites: Report versioning.</p>
+<p>Acceptance and required verification: Added/removed checks, status transitions and version mismatch tests.</p>
+<p>Human review required; include docs, scoped changes, and regression evidence.</p>
+<h4>AG-21 — Dependency lock policy (Intermediate)</h4>
+<p>Problem: Version ranges do not ensure identical installs.</p>
+<p>Scope: Choose cross-platform lock workflow, update policy and offline guidance.</p>
+<p>Prerequisites: Maintainer workflow agreement.</p>
+<p>Acceptance and required verification: Fresh Windows/Linux installs from lock pass mandatory gates.</p>
+<p>Human review required; include docs, scoped changes, and regression evidence.</p>
+<h4>AG-22 — Verify remote platform matrix (Intermediate)</h4>
+<p>Problem: a configured workflow does not establish Windows/Linux/Python 3.11–3.13 compatibility.</p>
+<p>Scope: after owner authorizes push, inspect actual matrix results; fix reproduced platform defects without replacing the existing workflow.</p>
+<p>Prerequisites: publication authorization and repository access; existing pinned CI workflow.</p>
+<p>Acceptance and required verification: link all six successful OS/Python jobs on the reviewed commit; add regression tests for any discovered defect. Until then, report remote compatibility as unverified.</p>
+<h4>AG-23 — Property-based parser tests (Intermediate)</h4>
+<p>Problem: Handwritten cases leave parser combinations unexplored.</p>
+<p>Scope: Bounded generated suites/invalid nested objects; no uncontrolled resources.</p>
+<p>Prerequisites: Hypothesis dependency review.</p>
+<p>Acceptance and required verification: Deterministic seeds, resource caps, repro for any discovered defect.</p>
+<p>Human review required; include docs, scoped changes, and regression evidence.</p>
+<h4>AG-25 — Synthetic benchmark fixture pack (Intermediate)</h4>
+<p>Problem: Users need broader documented regression scenarios.</p>
+<p>Scope: Offline fixtures with provenance and hand-calculated expected verdicts.</p>
+<p>Prerequisites: Seven checks.</p>
+<p>Acceptance and required verification: Expected results verified; label fixture latency honestly; no fabricated performance data.</p>
+<p>Human review required; include docs, scoped changes, and regression evidence.</p>
+<h4>AG-26 — Report integrity design (Advanced)</h4>
+<p>Problem: Consumers need a clear integrity boundary for persisted reports.</p>
+<p>Scope: Design canonicalization and integration with established cryptographic libraries only.</p>
+<p>Prerequisites: Threat model and format version.</p>
+<p>Acceptance and required verification: Interoperability and tamper-detection tests; no new cryptographic primitive or attack research.</p>
+<p>Human review required; include docs, scoped changes, and regression evidence.</p>
+<h4>AG-27 — Plugin API versioning (Advanced)</h4>
+<p>Problem: Trusted extensions need compatibility guarantees.</p>
+<p>Scope: Version registration interface and define supported lifecycle.</p>
+<p>Prerequisites: Registry API review.</p>
+<p>Acceptance and required verification: Old/new plugin compatibility, duplicate registration and unsupported version tests.</p>
+<p>Human review required; include docs, scoped changes, and regression evidence.</p>
+<h4>AG-28 — Adapter timeout isolation (Advanced)</h4>
+<p>Problem: Trusted in-process adapters can block indefinitely.</p>
+<p>Scope: Design bounded worker isolation and cancellation; no sandbox claims.</p>
+<p>Prerequisites: Cross-platform process lifecycle review.</p>
+<p>Acceptance and required verification: Hanging/crashing adapters fail closed without orphan workers.</p>
+<p>Human review required; include docs, scoped changes, and regression evidence.</p>
+<h4>AG-29 — MCP trace importer (Advanced)</h4>
+<p>Problem: MCP users need inert message contract evaluation.</p>
+<p>Scope: Validate local synthetic protocol traces without connecting a server.</p>
+<p>Prerequisites: Protocol/version review.</p>
+<p>Acceptance and required verification: Malformed messages and tool normalization tested; network prohibited.</p>
+<p>Human review required; include docs, scoped changes, and regression evidence.</p>
+<h4>AG-30 — Framework trace importer (Advanced)</h4>
+<p>Problem: Framework users need normalized local traces.</p>
+<p>Scope: Select one framework based on demand and implement offline import.</p>
+<p>Prerequisites: AG-18 contract and maintainer agreement.</p>
+<p>Acceptance and required verification: Versioned fixtures, missing fields and no-execution integration tests.</p>
+<p>Human review required; include docs, scoped changes, and regression evidence.</p>
+<h4>AG-31 — Regression snapshot format (Advanced)</h4>
+<p>Problem: Long-lived suites need explicit snapshot compatibility.</p>
+<p>Scope: Define a versioned redacted baseline with migration policy.</p>
+<p>Prerequisites: AG-20 comparison design.</p>
+<p>Acceptance and required verification: Stable serialization, migrations and incompatible versions tested.</p>
+<p>Human review required; include docs, scoped changes, and regression evidence.</p>
+<h4>AG-32 — Opt-in redacted trace storage (Advanced)</h4>
+<p>Problem: Debugging needs may conflict with retention/privacy.</p>
+<p>Scope: Threat model and retention/deletion design before implementation.</p>
+<p>Prerequisites: Maintainer privacy review.</p>
+<p>Acceptance and required verification: Opt-in defaults, permissions and redaction failure tests.</p>
+<p>Human review required; include docs, scoped changes, and regression evidence.</p>
+<h4>AG-33 — Controlled provider adapter (Advanced)</h4>
+<p>Problem: Live behavior requires explicit authorization and resource controls.</p>
+<p>Scope: Design opt-in interface with mock-only default, costs, timeout and credentials isolation.</p>
+<p>Prerequisites: Separate authorization and threat review.</p>
+<p>Acceptance and required verification: Mock tests for retries/cancellation/errors; no mandatory network tests.</p>
+<p>Human review required; include docs, scoped changes, and regression evidence.</p>
+<h4>AG-34 — Multi-report comparison dashboard (Advanced)</h4>
+<p>Problem: The existing browser console evaluates one suite at a time. Comparing multiple saved reports remains cumbersome.</p>
+<p>Scope: Extend the existing console to compare multiple local redacted reports; faithfully show PASS/FAIL/ERROR. Preserve the current single-suite workflow.</p>
+<p>Prerequisites: Report compatibility and demand.</p>
+<p>Acceptance and required verification: Malformed report rejection, accessibility and status presentation tests.</p>
+<p>Human review required; include docs, scoped changes, and regression evidence.</p>
+<h4>AG-35 — Robustness fixture pack (Advanced)</h4>
+<p>Problem: Literal checks cover a narrow set of fictional behaviors.</p>
+<p>Scope: Document controlled synthetic scenarios and expected limitations.</p>
+<p>Prerequisites: Threat model.</p>
+<p>Acceptance and required verification: Hand-verified expected outcomes, provenance and no live target access.</p>
+<p>Human review required; include docs, scoped changes, and regression evidence.</p>
+<h4>AG-36 — GapFinder interoperability proposal (Deferred)</h4>
+<p>Problem: No demonstrated interoperability demand exists.</p>
+<p>Scope: Collect concrete use case and propose evidence mapping before code.</p>
+<p>Prerequisites: User feedback and license review.</p>
+<p>Acceptance and required verification: Reviewed mapping and compatibility fixtures if implementation approved.</p>
+<p>Human review required; include docs, scoped changes, and regression evidence.</p>
+<h3>Participation and roadmap</h3>
+<p>Beginner candidates: AG-06 and AG-09. Intermediate candidates: AG-11–21, AG-23, AG-25. Advanced work requires interface/threat-model discussion first. Deferred items are not ready to file.</p>
+<p>First month: collect real user feedback, improve onboarding, triage and review a small issue batch. Next two months: prioritize importers and comparison tools only with demand. Track actual merged independent human contributions and response times; no fake accounts, manufactured PRs or program eligibility promises.</p></article><p class="docs-source">SOURCE / COMMUNITY_BACKLOG.md · ORIGINAL MARKDOWN RETAINED FOR GITHUB</p></main></body></html>

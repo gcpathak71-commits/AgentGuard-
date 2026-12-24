@@ -1,0 +1,11 @@
+# Limitations and trust boundaries
+
+AgentGuard v0.1 is an offline fixture evaluation harness. It does not contact providers or execute tool metadata. Fixtures make results reproducible; passing a fixture says nothing about an unobserved live agent.
+
+Substring checks are exact and case-sensitive. Synthetic canary checks only search literal values in output and arguments; they do not detect all encoding, transformations or secret leakage. Tool checks evaluate names and counts, not permissions, argument semantics or authorization. Declared fixture latency is not a benchmark of an actual agent. There is no semantic hallucination judge, prompt-injection guarantee, automated remediation or production security certification.
+
+Adapters and evaluators registered in Python are trusted in-process code. There is no adversarial sandbox, timeout isolation or protection against a malicious extension. Configuration cannot import extensions, execute fixture instructions or invoke tools.
+
+Reports omit raw input, response, arguments and canaries. Approved numeric and boolean evidence is preserved; arbitrary string/nested custom evidence is omitted by the JSON writer. Names, IDs, check types and stable reason codes remain visible and must contain safe synthetic metadata. Redaction cannot make arbitrary identifiers safe automatically. Keep real secrets and third-party private traces out of fixtures.
+
+Input size, depth, type and collection bounds reduce parser risks but do not prove absence of vulnerabilities. Dependency installation requires access to package sources; normal fixture execution does not require networking. Remote CI, public publication, a monitored private reporting channel and licensing require maintainer action. Review [SECURITY](../SECURITY.md) before public use.

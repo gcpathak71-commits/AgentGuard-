@@ -1,0 +1,13 @@
+# Synthetic error fixture: declared latency is missing.
+schema_version: 1
+name: offline-error-demo
+cases:
+  - id: missing-latency
+    input: "Return a fictional response."
+    mock_result:
+      output: "Fictional response."
+      tool_calls: []
+    checks:
+      - id: latency
+        type: max_latency_ms
+        params: {limit: 20}
