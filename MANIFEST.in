@@ -8,3 +8,4 @@ recursive-include handoffs *.md
 recursive-include tools *.py
 include LICENSE
 recursive-include schemas *.json
+recursive-include examples/notebooks *.ipynb *.py *.md

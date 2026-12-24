@@ -19,3 +19,5 @@ A trusted adapter implements `name: str` and `run(case: Case) -> AgentResult`. T
 Report counts are case counts. Check statuses and stable reason codes appear under each case. ERROR dominates FAIL and FAIL dominates PASS. Fixture latency is distinct from elapsed harness wall time. See [extension guide](adding-evaluators.md) for registry registration and [limitations](limitations.md) for privacy boundaries.
 
 See the [versioned report JSON Schema](report-schema.md) for export instructions and Python-only validation limits.
+
+For an executable PASS/FAIL/ERROR tour, see the [offline SDK notebook walkthrough](../examples/notebooks/README.md).
