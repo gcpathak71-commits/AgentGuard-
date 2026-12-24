@@ -82,3 +82,21 @@ No commit, remote configuration, push, PR, merge or publication performed.
 Added themed documentation pages and footer navigation; retained Markdown originals and added README links. Bundled HTML generated via tools/build_web_docs.py; allowlisted routes, no arbitrary file access.
 
 Publication preparation: owner approved MIT and GitHub push. Preserved existing remote initial commit/license. README preview and themed docs links updated; private security reporting enabled, repository metadata/topics configured. Local publication checkout160 tests passed in29.86s. No fabricated commits/contribution events.
+
+## AG-25 mixed-verdict fixture contribution — 2026-12-25
+
+Added `examples/mixed.yaml` with three synthetic, offline-only cases: PASS (`substring_present`), FAIL (`forbidden_tools_present`) and ERROR (`latency_missing`). Tool-call metadata remains inert and is never executed.
+
+Added `examples/README.md` with expected outcomes, aggregate counts and ERROR-over-FAIL exit precedence. Linked the example from `docs/case-format.md`. Added an integration test that checks ordered case/check statuses, stable reason codes, exact aggregate counts, exit code 2, repeatability after removing only `elapsed_ms`, and absence of private fixture prompts, responses and arguments from the report.
+
+Measured validation in the Codespaces environment (Python 3.14.2):
+- Ruff check: passed.
+- Ruff format check: passed; 59 files already formatted.
+- Full pytest suite: 173 passed.
+- Existing and mixed CLI examples: exit codes 0/1/2/2 respectively.
+- Isolated sdist and wheel build: passed.
+- Fresh wheel installation in `/tmp/ag-wheel-venv`: passed.
+- Installed package import resolved from fresh environment `site-packages`; CLI version 0.1.0.
+- Mixed fixture executed from `/tmp`, outside the checkout: PASS 1 / FAIL 1 / ERROR 1 / TOTAL 3.
+
+This verifies the local AG-25 contribution. It does not claim remote CI, public publication, or PR completion. Public push/PR remains subject to repository-owner authorization.

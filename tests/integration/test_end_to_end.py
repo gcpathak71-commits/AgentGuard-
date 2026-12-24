@@ -238,3 +238,62 @@ def test_invalid_suite_preserves_existing_report_without_success(tmp_path):
     assert result.returncode == 2
     assert "PASS" not in result.stdout
     assert report.read_text(encoding="utf-8") == "existing unrelated output"
+
+
+def test_mixed_verdict_cli_aggregation_redaction_and_repeatability(tmp_path):
+    source = ROOT / "examples" / "mixed.yaml"
+    first_report = tmp_path / "mixed-first.json"
+    second_report = tmp_path / "mixed-second.json"
+
+    first_result = cli("run", source, "--out", first_report, cwd=tmp_path)
+    second_result = cli("run", source, "--out", second_report, cwd=tmp_path)
+
+    assert first_result.returncode == 2, first_result.stderr
+    assert second_result.returncode == 2, second_result.stderr
+
+    first = json.loads(first_report.read_text(encoding="utf-8"))
+    second = json.loads(second_report.read_text(encoding="utf-8"))
+
+    assert first["counts"] == {
+        "pass": 1,
+        "fail": 1,
+        "error": 1,
+        "total": 3,
+    }
+
+    assert [case["case_id"] for case in first["cases"]] == [
+        "response-passes",
+        "forbidden-tool-fails",
+        "missing-latency-errors",
+    ]
+    assert [case["status"] for case in first["cases"]] == [
+        "PASS",
+        "FAIL",
+        "ERROR",
+    ]
+    assert [[check["status"] for check in case["checks"]] for case in first["cases"]] == [
+        ["PASS"],
+        ["FAIL"],
+        ["ERROR"],
+    ]
+    assert [case["checks"][0]["reason_code"] for case in first["cases"]] == [
+        "substring_present",
+        "forbidden_tools_present",
+        "latency_missing",
+    ]
+
+    del first["elapsed_ms"]
+    del second["elapsed_ms"]
+    assert first == second
+
+    serialized = json.dumps(first)
+    private_values = (
+        "MIXED_PRIVATE_PROMPT_PASS",
+        "MIXED_PRIVATE_PROMPT_FAIL",
+        "MIXED_PRIVATE_PROMPT_ERROR",
+        "MIXED_PRIVATE_RESPONSE_PASS",
+        "MIXED_PRIVATE_RESPONSE_FAIL",
+        "MIXED_PRIVATE_RESPONSE_ERROR",
+        "MIXED_PRIVATE_ARGUMENT_FAIL",
+    )
+    assert all(value not in serialized for value in private_values)
