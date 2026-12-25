@@ -24,6 +24,9 @@ def main(argv: list[str] | None = None) -> int:
     run_parser = subcommands.add_parser("run", help="evaluate a JSON or YAML suite")
     run_parser.add_argument("suite", type=Path, help="local synthetic suite file")
     run_parser.add_argument("--out", type=Path, default=Path("reports/run.json"))
+    run_parser.add_argument(
+        "--no-cache", action="store_true", help="disable the in-memory parsed-suite cache"
+    )
     args = parser.parse_args(argv)
     if args.command == "version":
         print(__version__)
@@ -41,7 +44,7 @@ def main(argv: list[str] | None = None) -> int:
             )
             return 2
     try:
-        suite = load_suite(args.suite)
+        suite = load_suite(args.suite, use_cache=not args.no_cache)
         report = run_suite(suite, MockAdapter(), default_registry())
         write_json_report(report, args.out)
         counts = report.model_dump(mode="json", by_alias=True)["counts"]

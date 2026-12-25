@@ -100,3 +100,17 @@ Measured validation in the Codespaces environment (Python 3.14.2):
 - Mixed fixture executed from `/tmp`, outside the checkout: PASS 1 / FAIL 1 / ERROR 1 / TOTAL 3.
 
 This verifies the local AG-25 contribution. It does not claim remote CI, public publication, or PR completion. Public push/PR remains subject to repository-owner authorization.
+
+## AgentGuard parsed-suite cache port — 2026-12-25
+
+After confirming the requested GapFinder profile/baseline pipeline is not part of AgentGuard, the owner requested a safe adaptation. Added a bounded SHA-256 content-addressed, in-memory cache for parsed suite models. It is limited to 16 entries and 1 MiB of source data; returned models are deep copies and registry-specific checks still run on every load. `agentguard run --no-cache` bypasses it. Adapter/evaluator results are never cached, and browser uploads bypass the cache to avoid retaining uploaded fixture contents after requests.
+
+Measured locally with Python 3.12.3:
+- Ruff check and format check passed.
+- Full pytest suite: 246 passed.
+- `uv pip check`: all installed packages compatible.
+- All three CLI examples returned 0/1/2 with expected report counts.
+- Isolated sdist/wheel build and fresh wheel installation passed; installed CLI version and examples were verified from `/tmp`.
+- `git diff --check` passed.
+
+Remote CI has not yet been checked on the pushed PR commit.

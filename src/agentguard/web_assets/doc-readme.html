@@ -58,6 +58,10 @@ agentguard version
 agentguard run examples/passing.yaml --out reports/pass.json
 
 </code></pre>
+<p>The CLI keeps a bounded, process-local cache of parsed suite configurations.</p>
+<p>Use `--no-cache` to parse and validate the suite from disk every time. This</p>
+<p>cache never stores run results or skips adapter/evaluator execution; browser</p>
+<p>uploads bypass it so uploaded fixture contents are not retained after a request.</p>
 <p>The passing example checks the original seven builtins. `examples/exact-match.yaml` demonstrates the additional full-response equality check (including an empty response). To exercise the other outcomes, run each command separately:</p>
 <pre><code>
 agentguard run examples/failing.yaml --out reports/fail.json
@@ -89,6 +93,7 @@ assert report.counts == {&quot;pass&quot;: 1, &quot;fail&quot;: 0, &quot;error&q
 write_json_report(report, &quot;reports/sdk.json&quot;)
 
 </code></pre>
+<p>Call `load_suite(..., use_cache=False)` to bypass the in-memory parsed-suite cache.</p>
 <p>`Case` and `AgentResult` are strict typed public contracts for trusted adapter development. Reports contain per-check verdicts and bounded evidence. Raw prompts, responses, arguments and canary values are excluded. Suite names, identifiers, check types and reason codes are public metadata: keep them synthetic too.</p>
 <h3>Development</h3>
 <pre><code>
