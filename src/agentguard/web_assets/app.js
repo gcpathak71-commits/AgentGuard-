@@ -42,3 +42,46 @@ fetch("/api/session").then(r=>{if(!r.ok)throw new Error();return r.json();}).the
  draw();if(!reduced)requestAnimationFrame(tick);
  document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!reduced)requestAnimationFrame(tick);});
 })();
+
+// Quick comparison of two saved AgentGuard reports.
+(() => {
+ const section = document.createElement("section");
+ section.className = "panel";
+ section.style.padding = "20px";
+ section.innerHTML = `
+  <h3>REPORT COMPARISON</h3>
+  <p>Select two saved JSON reports to compare their check results.</p>
+  <input type="file" id="compare-reports" accept=".json" multiple>
+  <div id="compare-output" role="status" aria-live="polite"></div>`;
+ document.querySelector(".workspace").after(section);
+
+ section.querySelector("input").addEventListener("change", async event => {
+  const output = section.querySelector("#compare-output");
+  output.textContent = "";
+  try {
+   const files = [...event.target.files];
+   if (files.length !== 2) throw Error("Select exactly two reports.");
+   const reports = await Promise.all(files.map(async file => {
+    if (file.size > 262144) throw Error("Report exceeds 256 KiB.");
+    const report = JSON.parse(await file.text());
+    if (report.schema_version !== 1 || !Array.isArray(report.cases))
+     throw Error("Invalid or unsupported report.");
+    return report;
+   }));
+   const checks = report => new Map(report.cases.flatMap(c =>
+    c.checks.map(k => [c.case_id + "/" + k.check_id, k.status])));
+   const before = checks(reports[0]), after = checks(reports[1]);
+   let changes = [];
+   for (const [id, status] of before) {
+    if (!after.has(id)) changes.push(id + ": REMOVED");
+    else if (after.get(id) !== status)
+     changes.push(id + ": " + status + " → " + after.get(id));
+   }
+   for (const [id, status] of after)
+    if (!before.has(id)) changes.push(id + ": ADDED (" + status + ")");
+   output.textContent = changes.length ? changes.join(" | ") : "No check changes detected.";
+  } catch (error) {
+   output.textContent = "Comparison rejected: " + error.message;
+  }
+ });
+})();
