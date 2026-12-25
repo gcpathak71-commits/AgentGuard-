@@ -146,7 +146,7 @@ class ConsoleHandler(BaseHTTPRequestHandler):
                     Path(folder) / "report.json",
                 )
                 source.write_bytes(content)
-                report = run_suite(load_suite(source))
+                report = run_suite(load_suite(source, use_cache=False))
                 write_json_report(report, destination)
                 payload = json.loads(destination.read_text(encoding="utf-8"))
             self._json(200, {"report": payload})

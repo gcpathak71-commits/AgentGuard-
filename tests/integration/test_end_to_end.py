@@ -77,7 +77,31 @@ def test_actual_cli_examples_outside_checkout(tmp_path, example, exit_code, stat
 def test_cli_version_help_and_usage(tmp_path):
     assert cli("version", cwd=tmp_path).stdout.strip() == "0.1.0"
     assert cli("--help", cwd=tmp_path).returncode == 0
+    assert "--no-cache" in cli("run", "--help", cwd=tmp_path).stdout
     assert cli("run", cwd=tmp_path).returncode == 2
+
+
+def test_cli_no_cache_bypasses_parsed_suite_cache(tmp_path, monkeypatch):
+    import agentguard.cli as cli_module
+
+    source = tmp_path / "suite.json"
+    document = payload()
+    document["cases"][0]["mock_result"]["tool_calls"] = []
+    source.write_text(json.dumps(document), encoding="utf-8")
+    load_suite = cli_module.load_suite
+    cache_options = []
+
+    def tracked_load_suite(path, *, use_cache=True):
+        cache_options.append(use_cache)
+        return load_suite(path, use_cache=use_cache)
+
+    monkeypatch.setattr(cli_module, "load_suite", tracked_load_suite)
+    result = cli_module.main(
+        ["run", str(source), "--no-cache", "--out", str(tmp_path / "report.json")]
+    )
+
+    assert result == 0
+    assert cache_options == [False]
 
 
 @pytest.mark.parametrize(

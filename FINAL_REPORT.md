@@ -146,3 +146,9 @@ Measured in GitHub Codespaces on Python 3.14.2:
 - Mixed fixture executed outside the checkout with expected counts: PASS 1 / FAIL 1 / ERROR 1 / TOTAL 3.
 
 These results are scoped to the local AG-25 contribution and current Codespaces environment. They do not establish remote CI results or public release readiness. Public push and PR remain pending repository-owner authorization.
+
+## Follow-up: AgentGuard parsed-suite cache port (2026-12-25)
+
+The original requested profile/baseline cache targets GapFinder, not AgentGuard. After repository clarification, the owner approved the narrower AgentGuard analogue: cache only parsed suite models by SHA-256 of source content and format. The process-local LRU is bounded to 16 entries and 1 MiB of source data. Returned models are copied, registry checks still run for each load, and adapters/evaluators are never skipped or cached. CLI `--no-cache` bypasses the cache. Browser uploads opt out to avoid retaining their fixture content after request completion.
+
+Validation in Python 3.12.3: Ruff check and format passed; 246 tests passed; `uv pip check` passed; passing/failing/error examples returned 0/1/2 with expected counts; isolated source/wheel build, fresh wheel installation, and installed CLI example runs outside the checkout passed. `git diff --check` passed. Remote CI is not yet verified.

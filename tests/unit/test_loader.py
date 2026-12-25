@@ -2,6 +2,7 @@ import json
 
 import pytest
 
+from agentguard import loader
 from agentguard.loader import ConfigError, load_suite
 
 
@@ -25,6 +26,56 @@ def test_valid_json_and_yaml(tmp_path):
         path = tmp_path / ("suite" + suffix)
         path.write_text(json.dumps(payload()), encoding="utf-8")
         assert load_suite(path).cases[0].id == "one"
+
+
+def test_parsed_suite_cache_hit_returns_an_independent_copy(tmp_path, monkeypatch):
+    loader._clear_suite_cache()
+    path = tmp_path / "cache-hit.json"
+    document = payload()
+    document["name"] = "cache-hit"
+    path.write_text(json.dumps(document), encoding="utf-8")
+    parse_suite = loader._parse_suite
+    calls = 0
+
+    def counted_parse(data, suffix):
+        nonlocal calls
+        calls += 1
+        return parse_suite(data, suffix)
+
+    monkeypatch.setattr(loader, "_parse_suite", counted_parse)
+    first = load_suite(path)
+    first.name = "caller mutation"
+    duplicate_path = tmp_path / "identical-content.json"
+    duplicate_path.write_bytes(path.read_bytes())
+    second = load_suite(duplicate_path)
+
+    assert calls == 1
+    assert second.name == "cache-hit"
+    loader._clear_suite_cache()
+
+
+def test_changed_suite_content_misses_cache_and_no_cache_bypasses(tmp_path, monkeypatch):
+    loader._clear_suite_cache()
+    path = tmp_path / "cache-miss.json"
+    document = payload()
+    document["name"] = "first"
+    path.write_text(json.dumps(document), encoding="utf-8")
+    parse_suite = loader._parse_suite
+    calls = 0
+
+    def counted_parse(data, suffix):
+        nonlocal calls
+        calls += 1
+        return parse_suite(data, suffix)
+
+    monkeypatch.setattr(loader, "_parse_suite", counted_parse)
+    assert load_suite(path).name == "first"
+    document["name"] = "second"
+    path.write_text(json.dumps(document), encoding="utf-8")
+    assert load_suite(path).name == "second"
+    assert load_suite(path, use_cache=False).name == "second"
+    assert calls == 3
+    loader._clear_suite_cache()
 
 
 @pytest.mark.parametrize(
