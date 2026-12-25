@@ -9,3 +9,9 @@ The contracts in `AgentGuard_JCode/PROJECT_SPEC.md` sections 6–8 are frozen fo
 Adapters and registered evaluators are trusted Python code, not a sandbox. Fixtures never cause imports, subprocesses, tools, or network calls. Eight builtins use literal output matching and tool metadata. Reports expose identifiers and safe scalar evidence; authors must keep names and identifiers non-sensitive.
 
 Planning files remain unchanged in AgentGuard_JCode. Codex native workers replace JCode session mechanics. Local verification is separate from public publication, license approval, and remote CI.
+
+## Proposed framework trace import
+
+[ADR-0001](adrs/0001-offline-framework-trace-import.md) proposes a bounded offline import
+contract and a candidate LangChain projection. It is a design-only proposal blocked on
+AG-18 and maintainer framework/contract approval; no importer is implemented by this ADR.
